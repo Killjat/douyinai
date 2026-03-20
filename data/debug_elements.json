@@ -1,0 +1,680 @@
+[
+  {
+    "ref": "e5",
+    "name": "",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e8",
+    "name": "全部",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e9",
+    "name": "聊天",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e10",
+    "name": "音乐",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e11",
+    "name": "游戏",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e12",
+    "name": "二次元",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e13",
+    "name": "舞蹈",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e14",
+    "name": "文化",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e15",
+    "name": "生活",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e16",
+    "name": "运动",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e57",
+    "name": "红红:农家小吃的抖音直播间 0 红红:农家小吃正在直播",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e58",
+    "name": "天浅（三角洲行动）的抖音直播间 0 天浅（三角洲行动）正在直播 其它游戏",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e59",
+    "name": "白日梦想家阿正的抖音直播间 0 就是玩",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e60",
+    "name": "铁锤姐姐的抖音直播间 0 湖州负婆",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e61",
+    "name": "香香公主，的抖音直播间 2 唱山歌欢迎大家进来听",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e62",
+    "name": "我聪明伶俐智勇双全的抖音直播间 1 我聪明伶俐智勇双全正在直播 王者荣耀",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e63",
+    "name": "古木承韵生活坊的抖音直播间 0 工厂直销、全场清库存",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e64",
+    "name": "黄妮妮👌🏻好运的抖音直播间 1 滑走即分手",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e65",
+    "name": "老魏围裙的抖音直播间 0 老魏围裙正在直播",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e66",
+    "name": "一一的抖音直播间 1 今日翻身2正在直播",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e67",
+    "name": "天鹅到家刘姐（节）做家政的抖音直播间 1 一切发生都利于我正在直播",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e68",
+    "name": "华元大厦客房前台杨洋。的抖音直播间 0 空心。正在直播",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e69",
+    "name": "无忧yy的抖音直播间 0 送娶你回家有惊喜",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e70",
+    "name": "开心快乐（暂时停播）的抖音直播间 0 开心快乐（暂时停播）正在直播",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e71",
+    "name": "雪颖的抖音直播间 0 有本事你进来看 和平精英",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e72",
+    "name": "金马老师聊社保的抖音直播间 0 停留3分钟，社保这样交，每年省不少，交对不吃亏，交错两行泪！",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e73",
+    "name": "慕末的抖音直播间 0 崩坏星穹铁道 崩坏：星穹铁道",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e74",
+    "name": "桂香的抖音直播间 0 桂香正在直播",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e75",
+    "name": "@舒.齐@的抖音直播间 0 挣点茶费…",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e76",
+    "name": "张小张好物的抖音直播间 0 金帅爱唱歌🎤正在直播",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e77",
+    "name": "0 来聊聊天，喜欢就关注～",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e78",
+    "name": "0 欢迎大家走进直播间～",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e79",
+    "name": "0 悠悠球下单送教学",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e80",
+    "name": "0 广地龙（蚯蚓）套种蔬菜水果单枞茶阿锐正在直播",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e81",
+    "name": "0 直播间能破2人吗",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e82",
+    "name": "1 来听听喊麦串烧吧！",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e83",
+    "name": "1 少野家小阳姐",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e84",
+    "name": "0 yang^_^正在直播 和平精英",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e85",
+    "name": "0 这么划算 还包邮！",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e86",
+    "name": "1 今天好冷啊！",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e88",
+    "name": "抖音体育",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e89",
+    "name": "游戏解说",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e90",
+    "name": "海燕房地产",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e91",
+    "name": "2026高考五大调整#家长必读 #高考作文#高考 #2026高考 #作文",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e92",
+    "name": "四川外国语大学宜宾学院 分数线",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e93",
+    "name": "江苏626能上什么学校",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e94",
+    "name": "一分一段表怎么看排名",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e95",
+    "name": "寒潮黄色预警继续",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e96",
+    "name": "长虹代工品牌很多，板型各式各样，告诉大家如何区分，同时大成小艾检测仪全面兼容长虹各种通信协议，盗版检测仪没有自主研发能力很多机型都不支持，大家擦亮眼睛避免上当受骗",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e97",
+    "name": "",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e98",
+    "name": "林家声 李香琴粤曲欣赏《胡不归之慰妻》 #粤剧粤曲 #胡不归 #胡不归之慰妻 #林家声 #李香琴",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e99",
+    "name": "荷叶裙教程一来了#编织教程 #爱生活爱编织 #手工编织零基础教学",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e100",
+    "name": "董老师教你肩袖损伤的具体检查与处理#肩袖损伤 #肩膀疼 #肩周炎 #硬核健康科普行动 #健康辟谣在行动",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e101",
+    "name": "UG曲面驱动-曲面百分比计算方法，分享给大家。#ug学习 #ug编程 #五轴编程培训 #车铣复合编程培训",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e102",
+    "name": "精选",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e103",
+    "name": "推荐",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e104",
+    "name": "搜索",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e105",
+    "name": "关注",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e106",
+    "name": "朋友",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e107",
+    "name": "我的",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e108",
+    "name": "直播",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e109",
+    "name": "放映厅",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e110",
+    "name": "短剧",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e141",
+    "name": "广告投放",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e142",
+    "name": "用户服务协议",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e143",
+    "name": "隐私政策",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e144",
+    "name": "账号找回",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e145",
+    "name": "联系我们",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e146",
+    "name": "加入我们",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e147",
+    "name": "营业执照",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e148",
+    "name": "友情链接",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e149",
+    "name": "站点地图",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e150",
+    "name": "下载抖音",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e151",
+    "name": "抖音电商",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e152",
+    "name": "网络谣言曝光台 ｜",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e153",
+    "name": "网上有害信息举报",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e155",
+    "name": "京ICP备16016397号-3",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e156",
+    "name": "｜ 广播电视节目制作经营许可证",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e157",
+    "name": "｜ 京B2-20170846",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e158",
+    "name": "｜ 网络文化许可证-京网文-（2025）0181-061号 ｜",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e160",
+    "name": "京公网安备 11000002002046号",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e309",
+    "name": "",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e313",
+    "name": "红红:农家小吃",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e317",
+    "name": "天浅（三角洲行动）",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e322",
+    "name": "白日梦想家阿正",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e326",
+    "name": "铁锤姐姐",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e330",
+    "name": "香香公主，",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e334",
+    "name": "我聪明伶俐智勇双全",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e339",
+    "name": "古木承韵生活坊",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e343",
+    "name": "黄妮妮👌🏻好运",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e347",
+    "name": "老魏围裙",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e351",
+    "name": "一一",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e355",
+    "name": "天鹅到家刘姐（节）做家政",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e359",
+    "name": "华元大厦客房前台杨洋。",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e363",
+    "name": "无忧yy",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e367",
+    "name": "开心快乐（暂时停播）",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e371",
+    "name": "雪颖",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e376",
+    "name": "金马老师聊社保",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e380",
+    "name": "慕末",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e385",
+    "name": "桂香",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e389",
+    "name": "@舒.齐@",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e393",
+    "name": "张小张好物",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e397",
+    "name": "晴儿",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e401",
+    "name": "新概念男装服饰《每天晚上21:30直播》",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e405",
+    "name": "悠悠球奈何（减肥版200-60=140斤",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e409",
+    "name": "广地龙（蚯蚓）套种蔬菜水果单枞茶阿锐",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e413",
+    "name": "Kkkkkkkkkkk",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e417",
+    "name": "淮阳阿浩",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e421",
+    "name": "少野家创始人小阳姐",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e425",
+    "name": "永远爱小狗",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e430",
+    "name": "Linna精选孕妇装",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e434",
+    "name": "小康歌",
+    "value": "",
+    "description": ""
+  },
+  {
+    "ref": "e478",
+    "name": "客户端",
+    "value": "",
+    "description": ""
+  }
+]

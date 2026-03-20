@@ -1,0 +1,978 @@
+{
+  "url": "https://live.douyin.com/",
+  "total_nodes": 397,
+  "element_types": {
+    "RootWebArea": 1,
+    "button": 3,
+    "StaticText": 180,
+    "main": 1,
+    "link": 111,
+    "sectionfooter": 1,
+    "sectionheader": 1,
+    "list": 3,
+    "listitem": 16,
+    "contentinfo": 1,
+    "image": 45,
+    "Video": 4,
+    "Canvas": 4,
+    "textbox": 1,
+    "paragraph": 25
+  },
+  "clickable_elements": [
+    {
+      "ref": "e1",
+      "role": "button",
+      "name": "开启读屏标签",
+      "focusable": false
+    },
+    {
+      "ref": "e5",
+      "role": "link",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e8",
+      "role": "link",
+      "name": "全部",
+      "focusable": false
+    },
+    {
+      "ref": "e9",
+      "role": "link",
+      "name": "聊天",
+      "focusable": false
+    },
+    {
+      "ref": "e10",
+      "role": "link",
+      "name": "音乐",
+      "focusable": false
+    },
+    {
+      "ref": "e11",
+      "role": "link",
+      "name": "游戏",
+      "focusable": false
+    },
+    {
+      "ref": "e12",
+      "role": "link",
+      "name": "二次元",
+      "focusable": false
+    },
+    {
+      "ref": "e13",
+      "role": "link",
+      "name": "舞蹈",
+      "focusable": false
+    },
+    {
+      "ref": "e14",
+      "role": "link",
+      "name": "文化",
+      "focusable": false
+    },
+    {
+      "ref": "e15",
+      "role": "link",
+      "name": "生活",
+      "focusable": false
+    },
+    {
+      "ref": "e16",
+      "role": "link",
+      "name": "运动",
+      "focusable": false
+    },
+    {
+      "ref": "e54",
+      "role": "link",
+      "name": "抖音官网",
+      "focusable": false
+    },
+    {
+      "ref": "e55",
+      "role": "link",
+      "name": "抖音电脑版",
+      "focusable": false
+    },
+    {
+      "ref": "e56",
+      "role": "link",
+      "name": "飞鸽自行车旗舰店",
+      "focusable": false
+    },
+    {
+      "ref": "e57",
+      "role": "link",
+      "name": "不懂你就吃亏了，高中英语各题型满分技巧！#高中英语#高中英语解题技巧#高考冲刺#刘晓艳#学丞",
+      "focusable": false
+    },
+    {
+      "ref": "e58",
+      "role": "link",
+      "name": "高考后英语口试是怎么回事",
+      "focusable": false
+    },
+    {
+      "ref": "e59",
+      "role": "link",
+      "name": "2025高考计划本",
+      "focusable": false
+    },
+    {
+      "ref": "e60",
+      "role": "link",
+      "name": "海南高考提前批如何填报",
+      "focusable": false
+    },
+    {
+      "ref": "e61",
+      "role": "link",
+      "name": "《蜘蛛侠4》全球首支预告",
+      "focusable": false
+    },
+    {
+      "ref": "e62",
+      "role": "link",
+      "name": "2种高汤制作方法pk!海克斯科技高汤和传统高汤，你投票给谁？ #高汤制作 #高汤技术 #高汤熬制#高汤熬制方法",
+      "focusable": false
+    },
+    {
+      "ref": "e63",
+      "role": "link",
+      "name": "【投稿】 可莉邀请你看看上海应用技术大学！ 原作者：b站 章_大仙 #原神 #可莉 #校园 #上海应用技术大学",
+      "focusable": false
+    },
+    {
+      "ref": "e64",
+      "role": "link",
+      "name": "#货车用品 #卡车 #卡车司机",
+      "focusable": false
+    },
+    {
+      "ref": "e65",
+      "role": "link",
+      "name": "#最潮广场舞 #年会舞蹈 #答对了完整版 #阿萨舞蹈完整版 今晚衣服真整齐哈哈",
+      "focusable": false
+    },
+    {
+      "ref": "e66",
+      "role": "link",
+      "name": "#小鹏p5 #2024款小鹏G9 #小鹏汽车p5 #小鹏汽车 #15万预算买车该怎么选 15万预算买什么车，2024小鹏P5选配技巧，这个视频，带你读懂新款小鹏p5",
+      "focusable": false
+    },
+    {
+      "ref": "e67",
+      "role": "link",
+      "name": "西装着装规范，全细节盘点 #西装 #西服穿搭 #商务男装 #男装 #西装定制",
+      "focusable": false
+    },
+    {
+      "ref": "e68",
+      "role": "link",
+      "name": "精选",
+      "focusable": false
+    },
+    {
+      "ref": "e69",
+      "role": "link",
+      "name": "推荐",
+      "focusable": false
+    },
+    {
+      "ref": "e70",
+      "role": "link",
+      "name": "搜索",
+      "focusable": false
+    },
+    {
+      "ref": "e71",
+      "role": "link",
+      "name": "关注",
+      "focusable": false
+    },
+    {
+      "ref": "e72",
+      "role": "link",
+      "name": "朋友",
+      "focusable": false
+    },
+    {
+      "ref": "e73",
+      "role": "link",
+      "name": "我的",
+      "focusable": false
+    },
+    {
+      "ref": "e74",
+      "role": "link",
+      "name": "直播",
+      "focusable": false
+    },
+    {
+      "ref": "e75",
+      "role": "link",
+      "name": "放映厅",
+      "focusable": false
+    },
+    {
+      "ref": "e76",
+      "role": "link",
+      "name": "短剧",
+      "focusable": false
+    },
+    {
+      "ref": "e77",
+      "role": "link",
+      "name": "阿斌鲜活生腌美食制作 @阿斌的生腌 6215",
+      "focusable": false
+    },
+    {
+      "ref": "e78",
+      "role": "link",
+      "name": "世界赛亚军的直播间手机多多！ @陈伯(全能王) 10万+",
+      "focusable": false
+    },
+    {
+      "ref": "e79",
+      "role": "link",
+      "name": "发生什么了？怎么妈把放冰箱里了 @清风聆听~ 4120",
+      "focusable": false
+    },
+    {
+      "ref": "e80",
+      "role": "link",
+      "name": "恋爱脑紧急集合 @亿口酥 1万",
+      "focusable": false
+    },
+    {
+      "ref": "e81",
+      "role": "link",
+      "name": "怎么这么多人？ @容容💥 2338",
+      "focusable": false
+    },
+    {
+      "ref": "e82",
+      "role": "link",
+      "name": "大厨教您做简单家常菜！ @大斌美食 902",
+      "focusable": false
+    },
+    {
+      "ref": "e83",
+      "role": "link",
+      "name": "总台央视新闻频道正在播出 @央视网快看 117.8万",
+      "focusable": false
+    },
+    {
+      "ref": "e84",
+      "role": "link",
+      "name": "首播大活动 @俺叫玖月 2393",
+      "focusable": false
+    },
+    {
+      "ref": "e85",
+      "role": "link",
+      "name": "阿斌4正在直播 @斌哥聆听 3039",
+      "focusable": false
+    },
+    {
+      "ref": "e86",
+      "role": "link",
+      "name": "沉着冷静稳重 @dota弑神 2310",
+      "focusable": false
+    },
+    {
+      "ref": "e87",
+      "role": "link",
+      "name": "新年吉祥！开播咯～ @我们爱❤️瑶瑶 2698",
+      "focusable": false
+    },
+    {
+      "ref": "e88",
+      "role": "link",
+      "name": "欢迎大家走进直播间～ @小柠（憨憨） 5",
+      "focusable": false
+    },
+    {
+      "ref": "e89",
+      "role": "link",
+      "name": "情感故事连线 @帅倪工作台 1330",
+      "focusable": false
+    },
+    {
+      "ref": "e90",
+      "role": "link",
+      "name": "三斤.（9237）正在直播 @三斤.（9237） 1万",
+      "focusable": false
+    },
+    {
+      "ref": "e91",
+      "role": "link",
+      "name": "这首歌里有你的故事吗 @小珍珠 (砥砺前行) ³⁰⁴ 149",
+      "focusable": false
+    },
+    {
+      "ref": "e92",
+      "role": "link",
+      "name": "热门了？ @五十九斤小壮壮 6067",
+      "focusable": false
+    },
+    {
+      "ref": "e93",
+      "role": "link",
+      "name": "兄弟们进来吃排排 @高不圆 1452",
+      "focusable": false
+    },
+    {
+      "ref": "e94",
+      "role": "link",
+      "name": "空心人和空脑人 @皇甫极 2191",
+      "focusable": false
+    },
+    {
+      "ref": "e95",
+      "role": "link",
+      "name": "听3分钟，做智慧女人 @抱姐【情感倾诉】 4482",
+      "focusable": false
+    },
+    {
+      "ref": "e96",
+      "role": "link",
+      "name": "广告投放",
+      "focusable": false
+    },
+    {
+      "ref": "e97",
+      "role": "link",
+      "name": "用户服务协议",
+      "focusable": false
+    },
+    {
+      "ref": "e98",
+      "role": "link",
+      "name": "隐私政策",
+      "focusable": false
+    },
+    {
+      "ref": "e99",
+      "role": "link",
+      "name": "账号找回",
+      "focusable": false
+    },
+    {
+      "ref": "e100",
+      "role": "link",
+      "name": "联系我们",
+      "focusable": false
+    },
+    {
+      "ref": "e101",
+      "role": "link",
+      "name": "加入我们",
+      "focusable": false
+    },
+    {
+      "ref": "e102",
+      "role": "link",
+      "name": "营业执照",
+      "focusable": false
+    },
+    {
+      "ref": "e103",
+      "role": "link",
+      "name": "友情链接",
+      "focusable": false
+    },
+    {
+      "ref": "e104",
+      "role": "link",
+      "name": "站点地图",
+      "focusable": false
+    },
+    {
+      "ref": "e105",
+      "role": "link",
+      "name": "下载抖音",
+      "focusable": false
+    },
+    {
+      "ref": "e106",
+      "role": "link",
+      "name": "抖音电商",
+      "focusable": false
+    },
+    {
+      "ref": "e107",
+      "role": "link",
+      "name": "网络谣言曝光台 ｜",
+      "focusable": false
+    },
+    {
+      "ref": "e108",
+      "role": "link",
+      "name": "网上有害信息举报",
+      "focusable": false
+    },
+    {
+      "ref": "e110",
+      "role": "link",
+      "name": "京ICP备16016397号-3",
+      "focusable": false
+    },
+    {
+      "ref": "e111",
+      "role": "link",
+      "name": "｜ 广播电视节目制作经营许可证",
+      "focusable": false
+    },
+    {
+      "ref": "e112",
+      "role": "link",
+      "name": "｜ 京B2-20170846",
+      "focusable": false
+    },
+    {
+      "ref": "e113",
+      "role": "link",
+      "name": "｜ 网络文化许可证-京网文-（2025）0181-061号 ｜",
+      "focusable": false
+    },
+    {
+      "ref": "e114",
+      "role": "image",
+      "name": "icon",
+      "focusable": false
+    },
+    {
+      "ref": "e115",
+      "role": "link",
+      "name": "京公网安备 11000002002046号",
+      "focusable": false
+    },
+    {
+      "ref": "e131",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e135",
+      "role": "link",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e137",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e166",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e168",
+      "role": "link",
+      "name": "京ICP备16016397号-3",
+      "focusable": false
+    },
+    {
+      "ref": "e169",
+      "role": "link",
+      "name": "icon 京公网安备 11000002002046号",
+      "focusable": false
+    },
+    {
+      "ref": "e170",
+      "role": "link",
+      "name": "广播电视节目制作经营许可证",
+      "focusable": false
+    },
+    {
+      "ref": "e171",
+      "role": "link",
+      "name": "京B2-20170846",
+      "focusable": false
+    },
+    {
+      "ref": "e172",
+      "role": "link",
+      "name": "网络文化许可证-京网文-（2025）0181-061号",
+      "focusable": false
+    },
+    {
+      "ref": "e176",
+      "role": "link",
+      "name": "网络谣言曝光台",
+      "focusable": false
+    },
+    {
+      "ref": "e177",
+      "role": "link",
+      "name": "网上有害信息举报",
+      "focusable": false
+    },
+    {
+      "ref": "e182",
+      "role": "link",
+      "name": "广告投放",
+      "focusable": false
+    },
+    {
+      "ref": "e183",
+      "role": "link",
+      "name": "用户服务协议",
+      "focusable": false
+    },
+    {
+      "ref": "e184",
+      "role": "link",
+      "name": "隐私政策",
+      "focusable": false
+    },
+    {
+      "ref": "e185",
+      "role": "link",
+      "name": "账号找回",
+      "focusable": false
+    },
+    {
+      "ref": "e186",
+      "role": "link",
+      "name": "联系我们",
+      "focusable": false
+    },
+    {
+      "ref": "e187",
+      "role": "link",
+      "name": "加入我们",
+      "focusable": false
+    },
+    {
+      "ref": "e188",
+      "role": "link",
+      "name": "营业执照",
+      "focusable": false
+    },
+    {
+      "ref": "e189",
+      "role": "link",
+      "name": "友情链接",
+      "focusable": false
+    },
+    {
+      "ref": "e190",
+      "role": "link",
+      "name": "站点地图",
+      "focusable": false
+    },
+    {
+      "ref": "e191",
+      "role": "link",
+      "name": "下载抖音",
+      "focusable": false
+    },
+    {
+      "ref": "e192",
+      "role": "link",
+      "name": "抖音电商",
+      "focusable": false
+    },
+    {
+      "ref": "e193",
+      "role": "button",
+      "name": "搜索",
+      "focusable": false
+    },
+    {
+      "ref": "e195",
+      "role": "link",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e197",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e198",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e199",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e201",
+      "role": "image",
+      "name": "icon",
+      "focusable": false
+    },
+    {
+      "ref": "e220",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e222",
+      "role": "button",
+      "name": "登录",
+      "focusable": false
+    },
+    {
+      "ref": "e223",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e224",
+      "role": "link",
+      "name": "我的关注",
+      "focusable": false
+    },
+    {
+      "ref": "e227",
+      "role": "link",
+      "name": "@阿斌的生腌",
+      "focusable": false
+    },
+    {
+      "ref": "e228",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e231",
+      "role": "link",
+      "name": "@陈伯(全能王)",
+      "focusable": false
+    },
+    {
+      "ref": "e232",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e235",
+      "role": "link",
+      "name": "@清风聆听~",
+      "focusable": false
+    },
+    {
+      "ref": "e236",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e239",
+      "role": "link",
+      "name": "@亿口酥",
+      "focusable": false
+    },
+    {
+      "ref": "e240",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e243",
+      "role": "link",
+      "name": "@容容💥",
+      "focusable": false
+    },
+    {
+      "ref": "e244",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e247",
+      "role": "link",
+      "name": "@大斌美食",
+      "focusable": false
+    },
+    {
+      "ref": "e248",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e251",
+      "role": "link",
+      "name": "@央视网快看",
+      "focusable": false
+    },
+    {
+      "ref": "e252",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e255",
+      "role": "link",
+      "name": "@俺叫玖月",
+      "focusable": false
+    },
+    {
+      "ref": "e256",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e259",
+      "role": "link",
+      "name": "@斌哥聆听",
+      "focusable": false
+    },
+    {
+      "ref": "e260",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e263",
+      "role": "link",
+      "name": "@dota弑神",
+      "focusable": false
+    },
+    {
+      "ref": "e264",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e267",
+      "role": "link",
+      "name": "@我们爱❤️瑶瑶",
+      "focusable": false
+    },
+    {
+      "ref": "e268",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e271",
+      "role": "link",
+      "name": "@小柠（憨憨）",
+      "focusable": false
+    },
+    {
+      "ref": "e272",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e275",
+      "role": "link",
+      "name": "@帅倪工作台",
+      "focusable": false
+    },
+    {
+      "ref": "e276",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e279",
+      "role": "link",
+      "name": "@三斤.（9237）",
+      "focusable": false
+    },
+    {
+      "ref": "e280",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e283",
+      "role": "link",
+      "name": "@小珍珠 (砥砺前行) ³⁰⁴",
+      "focusable": false
+    },
+    {
+      "ref": "e284",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e287",
+      "role": "link",
+      "name": "@五十九斤小壮壮",
+      "focusable": false
+    },
+    {
+      "ref": "e288",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e291",
+      "role": "link",
+      "name": "@高不圆",
+      "focusable": false
+    },
+    {
+      "ref": "e292",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e295",
+      "role": "link",
+      "name": "@皇甫极",
+      "focusable": false
+    },
+    {
+      "ref": "e296",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e299",
+      "role": "link",
+      "name": "@抱姐【情感倾诉】",
+      "focusable": false
+    },
+    {
+      "ref": "e300",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e302",
+      "role": "link",
+      "name": "客户端",
+      "focusable": false
+    },
+    {
+      "ref": "e303",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e305",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e307",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e309",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e310",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e373",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e375",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e377",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e379",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e381",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e383",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e388",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e390",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e392",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e394",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    },
+    {
+      "ref": "e396",
+      "role": "image",
+      "name": "",
+      "focusable": false
+    }
+  ],
+  "target_elements": []
+}

@@ -1,0 +1,38 @@
+.PHONY: help install login chat upload batch-upload test clean
+
+help:
+	@echo "抖音自动化平台 - 命令"
+	@echo ""
+	@echo "make install       - 安装依赖"
+	@echo "make login         - 登录抖音账号"
+	@echo "make chat          - 进入直播间并发送消息"
+	@echo "make upload        - 上传单个视频"
+	@echo "make batch-upload  - 批量上传视频"
+	@echo "make test          - 运行测试"
+	@echo "make clean         - 清理临时文件"
+
+install:
+	pip install -r requirements.txt
+
+login:
+	python login_douyin_user.py
+
+chat:
+	@read -p "主播名字: " name; \
+	python cli.py chat $$name
+
+upload:
+	@read -p "视频路径: " path; \
+	python cli.py upload $$path
+
+batch-upload:
+	@read -p "视频目录: " dir; \
+	python cli.py batch-upload $$dir
+
+test:
+	python tests/test_live_service.py
+
+clean:
+	find . -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
+	find . -type f -name "*.pyc" -delete
+	find . -type f -name ".DS_Store" -delete

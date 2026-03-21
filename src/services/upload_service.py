@@ -5,6 +5,7 @@ DeepSeek 作为大脑分析页面并决策，PinchTab 作为手脚执行操作
 
 import time
 import json
+import shutil
 from pathlib import Path
 from datetime import datetime
 from typing import Optional
@@ -139,6 +140,14 @@ class UploadService:
         Returns:
             bool: 是否成功
         """
+        try:
+            return self._upload_video_impl(video_path, title, description)
+        finally:
+            # 任务完成后清理实例
+            self.pinchtab.cleanup()
+    
+    def _upload_video_impl(self, video_path: Path, title: str = None, description: str = None) -> bool:
+        """上传视频的实际实现"""
         print("\n" + "="*70)
         print("抖音视频上传 - AI 驱动")
         print("="*70)
@@ -208,6 +217,9 @@ class UploadService:
             print(f"\n{'='*70}")
             print(f"第 {iteration + 1} 轮 - DeepSeek 分析中...")
             print(f"{'='*70}")
+
+            # 规则兜底：优先处理“继续编辑/放弃”草稿弹层，避免 AI 无 ref 可点导致循环
+            self._dismiss_draft_dialog_if_present()
             
             # 1. 获取当前页面状态
             page_state = self._get_page_state()
@@ -258,6 +270,12 @@ URL: {page_state['url']}
                 
                 # 执行操作
                 self._execute_action(action, params, video_path)
+
+                # 规则兜底：AI 点击发布后，固定等待并尝试验证/二次点击
+                if action == "click":
+                    target_ref = params.get("ref")
+                    if target_ref and self._looks_like_publish_button_ref(target_ref):
+                        self._post_publish_stabilize()
                 
                 # 保存对话历史
                 self._save_conversation()
@@ -366,34 +384,24 @@ URL: {page_state['url']}
             
             elif action == "upload_file":
                 # 使用实际的视频路径
-                import os
                 if video_path:
                     file_path = str(video_path)
                 else:
                     file_path = params.get("file_path")
                 
                 selector = params.get("selector", "input[type='file']")
-                
-                # 转换为相对路径
-                if os.path.isabs(file_path):
-                    rel_path = os.path.relpath(file_path, os.getcwd())
-                else:
-                    rel_path = file_path
-                
-                print(f"   📂 上传文件: {rel_path}")
-                
-                response = self.pinchtab.session.post(
-                    f"{self.pinchtab.base_url}/tabs/{self.pinchtab.tab_id}/upload",
-                    json={
-                        "paths": [rel_path],
-                        "selector": selector
-                    }
-                )
-                
-                if response.status_code == 200:
-                    print(f"   ✅ 文件上传成功")
-                else:
-                    print(f"   ❌ 上传失败: {response.status_code}")
+
+                source_path = Path(file_path).resolve()
+                if not source_path.exists():
+                    print(f"   ❌ 视频文件不存在: {source_path}")
+                    return
+
+                staged_rel_path = self._stage_file_for_pinchtab_upload(source_path)
+                if not staged_rel_path:
+                    return
+
+                print(f"   📂 上传文件(相对 profile): {staged_rel_path}")
+                self._upload_file_with_fallbacks(staged_rel_path, selector)
             
             elif action == "wait":
                 seconds = params.get("seconds", 2)
@@ -408,6 +416,161 @@ URL: {page_state['url']}
         
         except Exception as e:
             print(f"   ❌ 操作失败: {e}")
+
+    def _upload_file_with_fallbacks(self, rel_path: str, preferred_selector: str) -> bool:
+        """尝试多种 selector 上传文件，并输出详细诊断信息"""
+        selectors = []
+        if preferred_selector:
+            selectors.append(preferred_selector)
+        selectors.extend([
+            "input[type='file']",
+            "input[type=file]",
+            "[type='file']",
+            "[type=file]"
+        ])
+        # 去重并保持顺序
+        selectors = list(dict.fromkeys(selectors))
+
+        for idx, sel in enumerate(selectors, 1):
+            print(f"   🔎 尝试上传 selector[{idx}]: {sel}")
+            try:
+                response = self.pinchtab.session.post(
+                    f"{self.pinchtab.base_url}/tabs/{self.pinchtab.tab_id}/upload",
+                    json={
+                        "paths": [rel_path],
+                        "selector": sel
+                    }
+                )
+            except Exception as e:
+                print(f"   ❌ 上传请求异常: {e}")
+                continue
+
+            if response.status_code == 200:
+                print(f"   ✅ 文件上传成功（selector: {sel}）")
+                return True
+
+            body_preview = response.text[:300].replace("\n", " ")
+            print(f"   ❌ 上传失败: HTTP {response.status_code}（selector: {sel}）")
+            if body_preview:
+                print(f"   🧾 响应片段: {body_preview}")
+
+        print("   ❌ 所有 selector 上传尝试均失败")
+        return False
+
+    def _dismiss_draft_dialog_if_present(self) -> bool:
+        """检测并点击“放弃”以关闭未发布草稿弹层"""
+        try:
+            page_data = self.pinchtab.get_page_text()
+            page_text = page_data.get("text", "")
+            if "继续编辑" not in page_text and "放弃" not in page_text:
+                return False
+
+            print("   🧹 检测到草稿弹层，尝试点击“放弃”...")
+            js_script = r"""
+            (function () {
+              const nodes = Array.from(document.querySelectorAll('button, a, span, div'));
+              const target = nodes.find(el => {
+                const text = (el.innerText || el.textContent || '').trim();
+                return text === '放弃' || text.includes('放弃');
+              });
+              if (!target) return {ok:false, reason:'not_found'};
+              target.click();
+              return {ok:true};
+            })();
+            """
+            response = self.pinchtab.session.post(
+                f"{self.pinchtab.base_url}/tabs/{self.pinchtab.tab_id}/evaluate",
+                json={"expression": js_script},
+                timeout=10
+            )
+            if response.status_code != 200:
+                print(f"   ⚠️  点击放弃失败: HTTP {response.status_code}")
+                return False
+            result = response.json().get("result", {})
+            if isinstance(result, dict) and result.get("ok"):
+                print("   ✅ 已尝试点击“放弃”")
+                time.sleep(1.5)
+                return True
+            print(f"   ⚠️  未找到“放弃”按钮: {result}")
+            return False
+        except Exception as e:
+            print(f"   ⚠️  草稿弹层处理异常: {e}")
+            return False
+
+    def _looks_like_publish_button_ref(self, ref: str) -> bool:
+        """
+        依据当前 snapshot 判断 ref 是否对应“发布/高清发布”按钮。
+        """
+        try:
+            snapshot = self.pinchtab.get_snapshot()
+            for node in snapshot.get("nodes", []):
+                if node.get("ref") == ref:
+                    name = (node.get("name") or "").strip()
+                    return ("发布" in name) or ("高清发布" in name)
+        except Exception:
+            pass
+        return False
+
+    def _post_publish_stabilize(self):
+        """
+        发布后的固定兜底：等待 + 处理草稿弹层 + 必要时补点一次发布按钮。
+        """
+        print("   🛟 发布兜底：等待并检查页面状态...")
+        time.sleep(5)
+        self._dismiss_draft_dialog_if_present()
+
+        try:
+            snapshot = self.pinchtab.get_snapshot()
+            publish_ref = None
+            hd_publish_ref = None
+            for node in snapshot.get("nodes", []):
+                name = (node.get("name") or "").strip()
+                role = (node.get("role") or "").lower()
+                if role not in ("button", "link"):
+                    continue
+                if "高清发布" in name and not hd_publish_ref:
+                    hd_publish_ref = node.get("ref")
+                if name == "发布" and not publish_ref:
+                    publish_ref = node.get("ref")
+
+            # 优先普通发布，再兜底高清发布
+            for candidate in [publish_ref, hd_publish_ref]:
+                if not candidate:
+                    continue
+                self.pinchtab.click(candidate)
+                print(f"   🛟 兜底点击发布按钮: {candidate}")
+                time.sleep(4)
+                self._dismiss_draft_dialog_if_present()
+                break
+        except Exception as e:
+            print(f"   ⚠️  发布兜底阶段异常: {e}")
+
+    def _stage_file_for_pinchtab_upload(self, source_path: Path) -> Optional[str]:
+        """
+        将文件复制到 PinchTab profile 的 .pinchtab-state/uploads 下，
+        返回供 /upload 使用的相对路径（例如 uploads/xxx.mp4）。
+        """
+        profile_name = self.pinchtab.profile_name
+        if not profile_name:
+            print("   ❌ 缺少 PinchTab profile 信息，无法准备上传路径")
+            return None
+
+        pinchtab_state_dir = Path.home() / ".pinchtab" / "profiles" / profile_name / ".pinchtab-state"
+        uploads_dir = pinchtab_state_dir / "uploads"
+        uploads_dir.mkdir(parents=True, exist_ok=True)
+
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        safe_name = f"{timestamp}_{source_path.name}"
+        target_path = uploads_dir / safe_name
+
+        try:
+            shutil.copy2(source_path, target_path)
+        except Exception as e:
+            print(f"   ❌ 复制视频到 PinchTab 工作目录失败: {e}")
+            return None
+
+        print(f"   📦 已同步到 PinchTab 工作目录: {target_path}")
+        return f"uploads/{safe_name}"
     
     def _add_message(self, role: str, content: str):
         """添加消息到对话历史"""

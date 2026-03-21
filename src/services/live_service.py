@@ -39,17 +39,21 @@ class LiveService:
         self.conversation_history = []
         self.conversation_file = None
     
-    def connect(self, profile_name: str = "douyin_uploader", headless: bool = False) -> bool:
+    def connect(self, profile_name: str = "douyin_cyberstroll跨境电商", headless: bool = False) -> bool:
         """连接到浏览器实例"""
         return self.pinchtab.connect(profile_name, headless)
     
     def enter_and_chat(self, keyword: str, message: str = "hello 我是ai") -> bool:
         """进入直播间并发送消息 - AI 驱动版本"""
         
-        if self.deepseek:
-            return self._ai_driven_chat(keyword, message)
-        else:
-            return self._hardcoded_chat(keyword, message)
+        try:
+            if self.deepseek:
+                return self._ai_driven_chat(keyword, message)
+            else:
+                return self._hardcoded_chat(keyword, message)
+        finally:
+            # 任务完成后清理实例
+            self.pinchtab.cleanup()
     
     def _ai_driven_chat(self, keyword: str, message: str) -> bool:
         """AI 驱动的直播间互动"""

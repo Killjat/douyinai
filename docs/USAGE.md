@@ -7,7 +7,7 @@
 ```bash
 make install
 # 或
-pip install -r requirements.txt
+pip3 install -r requirements.txt
 ```
 
 ### 2. 配置环境变量
@@ -29,7 +29,7 @@ DEEPSEEK_API_KEY=your_api_key_here
 ```bash
 make login
 # 或
-python login_douyin_user.py
+python3 login_douyin_user.py
 ```
 
 按提示扫码登录，登录状态会保存在 `data/sessions/douyin_cookies.json`
@@ -41,8 +41,8 @@ python login_douyin_user.py
 make chat
 
 # 或直接使用 CLI
-python cli.py chat 喜宝
-python cli.py chat 喜宝 "你好主播"
+python3 cli.py chat 喜宝
+python3 cli.py chat 喜宝 "你好主播"
 ```
 
 ## CLI 命令
@@ -50,7 +50,7 @@ python cli.py chat 喜宝 "你好主播"
 ### chat - 进入直播间并发送消息
 
 ```bash
-python cli.py chat <主播名字> [消息]
+python3 cli.py chat <主播名字> [消息]
 ```
 
 **参数**:
@@ -60,11 +60,11 @@ python cli.py chat <主播名字> [消息]
 **示例**:
 ```bash
 # 使用默认消息
-python cli.py chat 喜宝
+python3 cli.py chat 喜宝
 
 # 自定义消息
-python cli.py chat 喜宝 "你好主播"
-python cli.py chat 柳思思 "支持主播"
+python3 cli.py chat 喜宝 "你好主播"
+python3 cli.py chat 柳思思 "支持主播"
 ```
 
 **流程**:
@@ -213,7 +213,7 @@ base64_image = client.screenshot(quality=80)
 **解决**:
 ```bash
 # 重新登录
-python login_douyin_user.py
+python3 login_douyin_user.py
 ```
 
 ## 数据目录
@@ -252,7 +252,7 @@ open data/screenshots/sent_*.png
 
 ```bash
 # 使用诊断工具
-python diagnose.py
+python3 diagnose.py
 ```
 
 ## 性能优化
@@ -291,7 +291,7 @@ PINCHTAB_HEADLESS=true
 ### upload - 上传单个视频
 
 ```bash
-python cli.py upload <视频路径> [标题]
+python3 cli.py upload <视频路径> [标题]
 ```
 
 **参数**:
@@ -301,10 +301,10 @@ python cli.py upload <视频路径> [标题]
 **示例**:
 ```bash
 # 上传视频（使用文件名作为标题）
-python cli.py upload videos/test.mp4
+python3 cli.py upload videos/test.mp4
 
 # 上传视频并指定标题
-python cli.py upload videos/test.mp4 "我的第一个视频"
+python3 cli.py upload videos/test.mp4 "我的第一个视频"
 ```
 
 **流程**:
@@ -318,7 +318,7 @@ python cli.py upload videos/test.mp4 "我的第一个视频"
 ### batch-upload - 批量上传视频
 
 ```bash
-python cli.py batch-upload <视频目录> [标题前缀]
+python3 cli.py batch-upload <视频目录> [标题前缀]
 ```
 
 **参数**:
@@ -328,10 +328,10 @@ python cli.py batch-upload <视频目录> [标题前缀]
 **示例**:
 ```bash
 # 批量上传（使用文件名作为标题）
-python cli.py batch-upload videos/
+python3 cli.py batch-upload videos/
 
 # 批量上传并添加标题前缀
-python cli.py batch-upload videos/ "每日分享-"
+python3 cli.py batch-upload videos/ "每日分享-"
 ```
 
 **流程**:

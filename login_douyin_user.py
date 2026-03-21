@@ -33,10 +33,14 @@ def main():
             status = inst.get("status", "unknown")
             print(f"   ✅ 找到已存在实例: {instance_id} (状态: {status})")
             
-            # 如果实例状态是 error，删除它
-            if status == "error":
+            # 如果实例状态不是 running，删除它并重新创建
+            if status != "running":
                 print(f"   ⚠️  实例状态异常，删除并重新创建...")
-                session.delete(f"{base_url}/instances/{instance_id}")
+                try:
+                    session.delete(f"{base_url}/instances/{instance_id}")
+                    time.sleep(2)
+                except Exception:
+                    pass
                 instance_id = None
             break
     
@@ -54,7 +58,22 @@ def main():
         if response.status_code in [200, 201]:
             instance_id = response.json()["id"]
             print(f"   ✅ 实例创建成功: {instance_id}")
-            time.sleep(5)
+            
+            # 等待实例启动
+            print(f"   ⏳ 等待实例启动...")
+            for i in range(10):
+                time.sleep(2)
+                status_response = session.get(f"{base_url}/instances")
+                if status_response.status_code == 200:
+                    for inst in status_response.json():
+                        if inst["id"] == instance_id and inst["status"] == "running":
+                            print(f"   ✅ 实例已启动")
+                            break
+                    else:
+                        continue
+                    break
+            else:
+                print(f"   ⚠️  实例启动超时")
         else:
             print(f"   ❌ 创建失败: {response.status_code}")
             return False
@@ -72,7 +91,14 @@ def main():
             f"{base_url}/instances/{instance_id}/tabs/open",
             json={"url": "about:blank"}
         )
-        tab_id = response.json()["id"]
+        result = response.json()
+        if "id" in result:
+            tab_id = result["id"]
+        elif isinstance(result, list) and len(result) > 0:
+            tab_id = result[0]["id"]
+        else:
+            print(f"   ❌ 无法创建标签页: {result}")
+            return False
         print(f"   ✅ 标签页: {tab_id}")
     
     # 步骤 2: 导航到抖音首页
@@ -133,7 +159,7 @@ def main():
         
         # 保存到文件
         import json
-        cookies_file = Path("data/sessions/douyin_user_cookies.json")
+        cookies_file = Path("data/sessions/douyin_cookies.json")
         cookies_file.parent.mkdir(parents=True, exist_ok=True)
         
         with open(cookies_file, 'w', encoding='utf-8') as f:

@@ -17,19 +17,32 @@ def main():
     # 解析命令行参数
     if len(sys.argv) < 2:
         print("用法:")
-        print("  python cli.py chat <主播名字> [消息]")
-        print("  python cli.py upload <视频路径> [标题]")
-        print("  python cli.py batch-upload <视频目录> [标题前缀]")
+        print("  python cli.py chat <主播名字> [消息] [--account 账号名]")
+        print("  python cli.py upload <视频路径> [标题] [--account 账号名]")
+        print("  python cli.py batch-upload <视频目录> [标题前缀] [--account 账号名]")
         print("")
         print("示例:")
         print("  python cli.py chat 喜宝")
-        print("  python cli.py chat 喜宝 '你好主播'")
+        print("  python cli.py chat 喜宝 '你好主播' --account 张三")
         print("  python cli.py upload videos/test.mp4")
-        print("  python cli.py upload videos/test.mp4 '我的视频标题'")
+        print("  python cli.py upload videos/test.mp4 '我的视频标题' --account 李四")
         print("  python cli.py batch-upload videos/ '每日分享-'")
+        print("")
+        print("说明:")
+        print("  --account: 指定抖音账号名称（默认: cyberstroll跨境电商）")
         return
     
     command = sys.argv[1]
+    
+    # 解析 --account 参数
+    account_name = "douyin_cyberstroll跨境电商"  # 默认账号
+    if "--account" in sys.argv:
+        account_index = sys.argv.index("--account")
+        if account_index + 1 < len(sys.argv):
+            account_name = f"douyin_{sys.argv[account_index + 1]}"
+            # 移除 --account 参数
+            sys.argv.pop(account_index + 1)
+            sys.argv.pop(account_index)
     
     if command == "chat":
         if len(sys.argv) < 3:
@@ -44,7 +57,7 @@ def main():
         service = LiveService()
         
         # 连接
-        if not service.connect(profile_name="douyin_uploader", headless=False):
+        if not service.connect(profile_name=account_name, headless=False):
             print("❌ 连接失败")
             return
         
@@ -70,7 +83,7 @@ def main():
         service = UploadService()
         
         # 连接
-        if not service.connect(profile_name="douyin_uploader", headless=False):
+        if not service.connect(profile_name=account_name, headless=False):
             print("❌ 连接失败")
             return
         
@@ -96,7 +109,7 @@ def main():
         service = UploadService()
         
         # 连接
-        if not service.connect(profile_name="douyin_uploader", headless=False):
+        if not service.connect(profile_name=account_name, headless=False):
             print("❌ 连接失败")
             return
         

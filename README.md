@@ -2,6 +2,10 @@
 
 AI 驱动的抖音自动化系统，支持直播间互动和视频上传
 
+> 📖 **快速开始**: 查看 [QUICK_START.md](QUICK_START.md) 5 分钟上手指南  
+> 📋 **更新日志**: 查看 [CHANGELOG.md](CHANGELOG.md) 了解最新变更  
+> 🏗️ **项目结构**: 查看 [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md) 了解详细结构
+
 ## 功能特性
 
 - 🔐 自动登录抖音账号
@@ -16,18 +20,30 @@ AI 驱动的抖音自动化系统，支持直播间互动和视频上传
 
 ```
 .
-├── src/                    # 源代码
+├── src/                    # 源代码（工程化）
 │   ├── core/              # 核心模块
 │   │   ├── pinchtab_client.py   # PinchTab 浏览器客户端
 │   │   └── douyin_client.py     # 抖音操作客户端
 │   └── services/          # 业务服务
-│       └── live_service.py      # 直播间互动服务
+│       ├── live_service.py      # 直播间互动服务
+│       └── upload_service.py    # 视频上传服务
+├── scripts/               # 脚本和工具
+│   ├── tools/            # 工具脚本（实例管理、Profile 管理）
+│   ├── tests/            # 测试脚本
+│   └── legacy/           # 旧代码和历史文档
 ├── data/                  # 数据目录
 │   ├── screenshots/       # 截图
-│   ├── sessions/          # 会话数据
-│   └── conversations/     # 对话记录
-├── cli.py                 # 命令行工具
+│   ├── sessions/          # 会话数据（cookies）
+│   └── conversations/     # AI 对话记录
+├── docs/                  # 文档
+│   ├── ARCHITECTURE.md    # 架构说明
+│   ├── USAGE.md          # 使用指南
+│   ├── 实例管理最佳实践.md  # 实例管理
+│   ├── 多账号并发管理.md    # 多账号架构
+│   └── Profile数据说明.md  # Profile 数据
+├── cli.py                 # 命令行工具（主入口）
 ├── login_douyin_user.py   # 登录脚本
+├── config.py              # 配置文件
 └── .env                   # 环境变量
 ```
 
@@ -36,7 +52,7 @@ AI 驱动的抖音自动化系统，支持直播间互动和视频上传
 ### 1. 安装依赖
 
 ```bash
-pip install requests python-dotenv openai
+pip3 install requests python-dotenv openai
 ```
 
 ### 2. 配置环境变量
@@ -50,7 +66,7 @@ DEEPSEEK_API_KEY=your_api_key_here
 ### 3. 登录抖音账号
 
 ```bash
-python login_douyin_user.py
+python3 login_douyin_user.py
 ```
 
 按提示扫码登录，登录状态会自动保存。
@@ -59,23 +75,23 @@ python login_douyin_user.py
 
 ```bash
 # 使用默认消息 "hello 我是ai"
-python cli.py chat 喜宝
+python3 cli.py chat 喜宝
 
 # 自定义消息
-python cli.py chat 喜宝 "你好主播"
+python3 cli.py chat 喜宝 "你好主播"
 ```
 
 ### 5. 上传视频
 
 ```bash
 # 上传单个视频
-python cli.py upload videos/test.mp4
+python3 cli.py upload videos/test.mp4
 
 # 上传视频并指定标题
-python cli.py upload videos/test.mp4 "我的视频标题"
+python3 cli.py upload videos/test.mp4 "我的视频标题"
 
 # 批量上传视频
-python cli.py batch-upload videos/ "每日分享-"
+python3 cli.py batch-upload videos/ "每日分享-"
 ```
 
 ## 核心模块说明
@@ -158,6 +174,42 @@ python cli.py batch-upload videos/ "每日分享-"
 - **Requests** - HTTP 客户端
 - **DeepSeek AI** - AI 能力（可选）
 
+## 工具脚本
+
+项目提供了一系列工具脚本用于系统维护和管理，位于 `scripts/` 目录：
+
+### 健康检查
+
+```bash
+# 检查系统健康状态（实例和 profile 数量）
+python3 scripts/tools/check_health.py
+```
+
+### 实例管理
+
+```bash
+# 停止所有运行中的实例
+python3 scripts/tools/stop_all_instances.py
+
+# 清理实例（交互式）
+python3 scripts/tools/cleanup_instances.py
+```
+
+### Profile 管理
+
+```bash
+# 清理 profiles（交互式）
+python3 scripts/tools/cleanup_profiles.py
+
+# 自动重命名 profile（根据抖音账号名）
+python3 scripts/tools/auto_rename_profile.py
+
+# 手动重命名 profile
+python3 scripts/tools/rename_profile.py <新名字>
+```
+
+详细说明请查看 [scripts/README.md](scripts/README.md)
+
 ## 注意事项
 
 1. 需要先运行 `login_douyin_user.py` 登录账号
@@ -170,11 +222,15 @@ python cli.py batch-upload videos/ "每日分享-"
 - [x] 直播间互动功能
 - [x] 视频上传功能
 - [x] 批量上传功能
+- [x] 多账号管理
+- [x] 实例自动清理
+- [x] Profile 管理工具
+- [x] 系统健康监控
 - [ ] AI 智能回复生成
-- [ ] 多账号管理
 - [ ] 互动数据分析
 - [ ] Web 管理界面
 - [ ] 定时任务调度
+- [ ] 云端部署方案
 
 ## License
 

@@ -69,8 +69,10 @@ logs/
 *.temp
 
 # 测试文件（临时调试用）
-test_*.py
-debug_*.py
+# 注意：scripts/tests/ 目录下的测试文件应该被提交
+/test_*.py
+/debug_*.py
+debug_search_page.py
 
 # 截图和媒体文件
 *.png

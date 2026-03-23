@@ -2,48 +2,37 @@
 
 AI 驱动的抖音自动化系统，支持直播间互动和视频上传
 
-> 📖 **快速开始**: 查看 [QUICK_START.md](QUICK_START.md) 5 分钟上手指南  
-> 📋 **更新日志**: 查看 [CHANGELOG.md](CHANGELOG.md) 了解最新变更  
-> 🏗️ **项目结构**: 查看 [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md) 了解详细结构
-
 ## 功能特性
 
 - 🔐 自动登录抖音账号
+- 👤 Profile 注册管理（支持抖音扫码登录）
 - 🔍 搜索主播直播间
 - 💬 自动发送消息互动
 - 📹 自动上传视频
 - 📦 批量视频上传
 - 📸 全程截图记录
 - 🏗️ 模块化工程架构
+- 🤖 AI 驱动的智能操作
 
 ## 项目结构
 
 ```
 .
-├── src/                    # 源代码（工程化）
+├── src/                    # 源代码
 │   ├── core/              # 核心模块
 │   │   ├── pinchtab_client.py   # PinchTab 浏览器客户端
 │   │   └── douyin_client.py     # 抖音操作客户端
 │   └── services/          # 业务服务
-│       ├── live_service.py      # 直播间互动服务
-│       └── upload_service.py    # 视频上传服务
-├── scripts/               # 脚本和工具
-│   ├── tools/            # 工具脚本（实例管理、Profile 管理）
-│   ├── tests/            # 测试脚本
-│   └── legacy/           # 旧代码和历史文档
+│       ├── profile_service.py    # Profile 管理（新）
+│       ├── live_service.py       # 直播间互动服务
+│       ├── upload_service.py     # 上传服务
+│       └── account_service.py    # 账号管理服务
 ├── data/                  # 数据目录
 │   ├── screenshots/       # 截图
-│   ├── sessions/          # 会话数据（cookies）
-│   └── conversations/     # AI 对话记录
-├── docs/                  # 文档
-│   ├── ARCHITECTURE.md    # 架构说明
-│   ├── USAGE.md          # 使用指南
-│   ├── 实例管理最佳实践.md  # 实例管理
-│   ├── 多账号并发管理.md    # 多账号架构
-│   └── Profile数据说明.md  # Profile 数据
-├── cli.py                 # 命令行工具（主入口）
-├── login_douyin_user.py   # 登录脚本
-├── config.py              # 配置文件
+│   ├── sessions/          # 会话数据
+│   └── conversations/     # 对话记录
+├── cli.py                 # 命令行工具
+├── register_profile.py     # Profile 注册脚本
 └── .env                   # 环境变量
 ```
 
@@ -63,15 +52,40 @@ pip3 install requests python-dotenv openai
 DEEPSEEK_API_KEY=your_api_key_here
 ```
 
-### 3. 登录抖音账号
+### 3. 注册 Profile（推荐）
+
+使用 CLI 命令注册新的 Profile：
 
 ```bash
-python3 login_douyin_user.py
+# 注册新账号
+python3 cli.py register
+
+# 查看所有已注册账号
+python3 cli.py profiles
+
+# 删除指定账号
+python3 cli.py delete-profile <名称>
 ```
 
-按提示扫码登录，登录状态会自动保存。
+或者使用独立脚本（向后兼容）：
 
-### 4. 进入直播间并发送消息
+```bash
+python3 register_profile.py
+```
+
+### 4. 使用功能
+
+注册 Profile 后，使用已保存的账号进行操作：
+
+```bash
+# 使用默认账号
+python3 cli.py chat 喜宝
+
+# 使用指定账号
+python3 cli.py chat 喜宝 --account 张三
+```
+
+### 5. 进入直播间并发送消息
 
 ```bash
 # 使用默认消息 "hello 我是ai"
@@ -81,7 +95,7 @@ python3 cli.py chat 喜宝
 python3 cli.py chat 喜宝 "你好主播"
 ```
 
-### 5. 上传视频
+### 6. 上传视频
 
 ```bash
 # 上传单个视频
@@ -106,6 +120,23 @@ python3 cli.py batch-upload videos/ "每日分享-"
 - `click()` - 点击元素
 - `type_text()` - 输入文本
 - `screenshot()` - 截图
+
+### ProfileService
+
+账号 Profile 管理服务，提供完整的账号管理功能：
+
+- `register_douyin_profile()` - 注册新的抖音 Profile
+- `list_profiles()` - 列出所有 Profile
+- `delete_profile()` - 删除指定 Profile
+- `login_with_profile()` - 使用 Profile 登录
+
+**推荐使用 CLI 命令：**
+
+```bash
+python3 cli.py register           # 注册新账号
+python3 cli.py profiles            # 查看所有账号
+python3 cli.py delete-profile <名称>  # 删除账号
+```
 
 ### DouyinClient
 
@@ -132,6 +163,24 @@ python3 cli.py batch-upload videos/ "每日分享-"
 - `batch_upload()` - 批量上传视频
 
 ## 工作流程
+
+### Profile 注册流程
+
+```
+1. 创建临时 Profile
+   ↓
+2. 启动 PinchTab 实例（弹出浏览器）
+   ↓
+3. 导航到抖音登录页
+   ↓
+4. 用户扫码登录
+   ↓
+5. 提取账号昵称
+   ↓
+6. 重命名 Profile 为昵称
+   ↓
+7. 停止实例并保存登录状态
+```
 
 ### 直播间互动流程
 
@@ -174,63 +223,26 @@ python3 cli.py batch-upload videos/ "每日分享-"
 - **Requests** - HTTP 客户端
 - **DeepSeek AI** - AI 能力（可选）
 
-## 工具脚本
-
-项目提供了一系列工具脚本用于系统维护和管理，位于 `scripts/` 目录：
-
-### 健康检查
-
-```bash
-# 检查系统健康状态（实例和 profile 数量）
-python3 scripts/tools/check_health.py
-```
-
-### 实例管理
-
-```bash
-# 停止所有运行中的实例
-python3 scripts/tools/stop_all_instances.py
-
-# 清理实例（交互式）
-python3 scripts/tools/cleanup_instances.py
-```
-
-### Profile 管理
-
-```bash
-# 清理 profiles（交互式）
-python3 scripts/tools/cleanup_profiles.py
-
-# 自动重命名 profile（根据抖音账号名）
-python3 scripts/tools/auto_rename_profile.py
-
-# 手动重命名 profile
-python3 scripts/tools/rename_profile.py <新名字>
-```
-
-详细说明请查看 [scripts/README.md](scripts/README.md)
-
 ## 注意事项
 
-1. 需要先运行 `login_douyin_user.py` 登录账号
-2. 登录状态保存在 `data/sessions/douyin_cookies.json`
-3. 截图保存在 `data/screenshots/` 目录
-4. 确保 PinchTab 服务运行在 `http://localhost:9867`
+1. **注册账号：** 使用 `python cli.py register` 注册新账号
+2. **PinchTab 服务：** 确保 PinchTab 服务运行在 `http://localhost:9867`
+3. **多账号管理：** 可以注册多个账号，通过 `--account` 参数切换
+4. **数据保存：** Profile 数据由 PinchTab 管理，无需手动处理
+5. **截图目录：** 截图保存在 `data/screenshots/` 目录
+6. **详细文档：** 查看 [Profile服务集成说明](docs/Profile服务集成说明.md)
 
 ## 开发计划
 
 - [x] 直播间互动功能
 - [x] 视频上传功能
 - [x] 批量上传功能
-- [x] 多账号管理
-- [x] 实例自动清理
-- [x] Profile 管理工具
-- [x] 系统健康监控
+- [x] Profile 管理功能
+- [x] 多账号支持
 - [ ] AI 智能回复生成
 - [ ] 互动数据分析
 - [ ] Web 管理界面
 - [ ] 定时任务调度
-- [ ] 云端部署方案
 
 ## License
 

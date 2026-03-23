@@ -12,7 +12,9 @@ ai-automation-platform/
 │   └── services/              # 业务服务层
 │       ├── __init__.py
 │       ├── live_service.py     # 直播间互动服务
-│       └── upload_service.py   # 视频上传服务
+│       ├── upload_service.py   # 视频上传服务
+│       ├── account_service.py  # 账号管理服务
+│       └── profile_service.py  # Profile 注册服务
 │
 ├── scripts/                    # 脚本和工具
 │   ├── tools/                 # 工具脚本

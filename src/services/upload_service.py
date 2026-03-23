@@ -140,14 +140,6 @@ class UploadService:
         Returns:
             bool: 是否成功
         """
-        try:
-            return self._upload_video_impl(video_path, title, description)
-        finally:
-            # 任务完成后清理实例
-            self.pinchtab.cleanup()
-    
-    def _upload_video_impl(self, video_path: Path, title: str = None, description: str = None) -> bool:
-        """上传视频的实际实现"""
         print("\n" + "="*70)
         print("抖音视频上传 - AI 驱动")
         print("="*70)

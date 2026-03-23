@@ -1,5 +1,106 @@
 # 更新日志
 
+## [2026-03-22] 新增 Profile 注册功能
+
+### 新增
+
+- 创建 `ProfileService` - Profile 注册和管理服务
+  - 支持抖音扫码登录注册
+  - 自动提取账号昵称（AI + 降级方案）
+  - 自动重命名 Profile 为 `douyin_{昵称}`
+  - 保存登录状态到 Profile
+  - 列出所有 Profiles
+- 添加 `register_profile.py` - 命令行注册工具
+  - 交互式界面
+  - 支持选择平台（抖音/GitHub/其他）
+- 添加示例 `examples/register_profile_example.py`
+- 创建文档 `docs/Profile注册功能说明.md`
+
+### 改进
+
+- 修复 `PinchTabClient.cleanup()` 方法
+  - 使用正确的 API：POST `/instances/{id}/stop`
+  - 添加 `__del__` 析构函数自动清理
+- 改进 `PinchTabClient.connect()` 方法
+  - 先检查并停止旧实例
+  - 增加重试逻辑（最多3次）
+  - 增加等待时间确保 cookies 加载
+- 增强 `AccountService` 登录状态检查
+  - 更严格的登录验证
+  - 友好的错误提示
+  - 引导用户使用登录助手
+
+### 特性
+
+- 🔐 **自动登录** - 扫码登录后永久保存状态
+- 🤖 **AI 辅助** - 智能提取账号昵称
+- 📛 **智能命名** - 根据昵称自动命名 Profile
+- 🔄 **可扩展** - 支持添加更多平台
+- 🧹 **自动清理** - 实例用完自动停止
+
+### 使用示例
+
+```bash
+# 注册新的抖音 Profile
+python3 register_profile.py
+
+# 使用 API
+from src.services.profile_service import ProfileService
+service = ProfileService()
+result = service.register_douyin_profile(headless=False)
+```
+
+## [2026-03-22] 新增账号管理功能
+
+### 新增
+
+- 创建 `AccountService` - 抖音账号管理服务
+  - 查看主页信息（昵称、简介、关注数、粉丝数等）
+  - 编辑个人资料（昵称、简介）
+  - 查看关注列表
+  - 查看粉丝数量
+- 添加 `account` 命令到 CLI
+  - `python3 cli.py account "<任务描述>"`
+  - 支持 `--account` 参数指定账号
+- 添加 `make account` 命令
+- 创建文档 `docs/账号管理功能说明.md`
+
+### 特性
+
+- 🤖 **AI 驱动** - 使用 DeepSeek AI 智能分析页面并执行操作
+- 🔒 **使用已有 Profile** - 不创建新 profile，使用现有账号
+- 🧹 **自动清理** - 任务完成后自动关闭实例
+- 📸 **全程记录** - 截图和对话历史完整保存
+- 🎯 **自然语言** - 用自然语言描述任务即可
+
+### 使用示例
+
+```bash
+# 查看主页信息
+python3 cli.py account "查看我的主页信息"
+
+# 编辑个人简介
+python3 cli.py account "编辑个人简介为：AI自动化专家"
+
+# 查看关注列表
+python3 cli.py account "查看我的关注列表"
+
+# 使用指定账号
+python3 cli.py account "查看主页" --account 张三
+```
+
+### 文件变更
+
+- 新增：`src/services/account_service.py` - 账号管理服务
+- 新增：`docs/账号管理功能说明.md` - 功能文档
+- 修改：`src/services/__init__.py` - 导出 AccountService
+- 修改：`cli.py` - 添加 account 命令
+- 修改：`Makefile` - 添加 make account
+- 修改：`README.md` - 更新功能说明
+- 修改：`QUICK_START.md` - 添加使用示例
+
+---
+
 ## [2026-03-22] 项目结构重组
 
 ### 新增

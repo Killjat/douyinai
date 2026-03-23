@@ -58,6 +58,22 @@ python3 cli.py upload videos/test.mp4 "我的视频标题"
 python3 cli.py batch-upload videos/ "每日分享-"
 ```
 
+#### 管理抖音账号
+
+```bash
+# 查看主页信息
+python3 cli.py account "查看我的主页信息"
+
+# 编辑个人简介
+python3 cli.py account "编辑个人简介为：AI自动化专家"
+
+# 查看关注列表
+python3 cli.py account "查看我的关注列表"
+
+# 使用指定账号
+python3 cli.py account "查看主页" --account 张三
+```
+
 ### 5. 系统维护
 
 #### 检查系统健康
@@ -89,6 +105,7 @@ make cleanup
 | `make chat` | 进入直播间并发送消息 |
 | `make upload` | 上传单个视频 |
 | `make batch-upload` | 批量上传视频 |
+| `make account` | 管理抖音账号 |
 
 ### 维护命令
 

@@ -16,96 +16,57 @@ class PinchTabClient:
         self.instance_id: Optional[str] = None
         self.tab_id: Optional[str] = None
         self.profile_name: Optional[str] = None
-        self._should_cleanup = False  # 标记是否需要清理实例
     
     def connect(self, profile_name: str = "douyin_uploader", headless: bool = False) -> bool:
-        """连接或创建 PinchTab 实例"""
-        print(f"\n🔗 连接到 PinchTab...")
+        """创建新实例，使用指定的 profile"""
+        print(f"\n🔗 使用 Profile: {profile_name} (模式: {'有头' if not headless else '无头'})")
         
         try:
-            # 检查服务
-            response = self.session.get(f"{self.base_url}/instances", timeout=5)
-            instances = response.json()
-            
-            # 优先查找运行中的实例
-            running_instance = None
-            for inst in instances:
-                if inst.get("profileName") == profile_name and inst.get("status") == "running":
-                    running_instance = inst
-                    break
-            
-            # 如果找到运行中的实例，验证健康状态
-            if running_instance:
-                self.instance_id = running_instance["id"]
-                self.profile_name = running_instance.get("profileName")
-                print(f"   找到运行中的实例: {self.instance_id}")
-                
-                # 验证实例健康
-                test_response = self.session.get(
-                    f"{self.base_url}/instances/{self.instance_id}/tabs",
-                    timeout=15
-                )
-                if test_response.status_code != 200:
-                    print(f"   ⚠️  实例无法访问，将创建新实例")
-                    # 尝试先删除不可访问实例，避免同名 launch 触发 409
-                    try:
-                        self.session.delete(
-                            f"{self.base_url}/instances/{self.instance_id}",
-                            timeout=10
-                        )
-                    except Exception:
-                        pass
-                    self.instance_id = None
-            else:
-                # 没有运行中的实例，查找任何匹配的实例
+            # 先检查是否有旧实例，如果有就停止
+            print(f"   🔍 检查旧实例...")
+            instances_response = self.session.get(f"{self.base_url}/instances", timeout=10)
+            if instances_response.status_code == 200:
+                instances = instances_response.json()
                 for inst in instances:
-                    if inst.get("profileName") == profile_name:
-                        self.instance_id = inst["id"]
-                        status = inst.get("status", "unknown")
-                        print(f"   找到实例: {self.instance_id} (状态: {status})")
-                        
-                        if status != "running":
-                            print(f"   ⚠️  实例状态异常，将创建新实例")
-                            self.instance_id = None
+                    if inst.get("profileName") == profile_name and inst.get("status") != "stopped":
+                        old_id = inst["id"]
+                        print(f"   🗑️  停止旧实例: {old_id}")
+                        self.session.post(f"{self.base_url}/instances/{old_id}/stop", timeout=10)
+                        print(f"   ⏳ 等待清理完成...")
+                        time.sleep(10)  # 增加等待时间确保清理完成
                         break
             
-            # 创建新实例
-            if not self.instance_id:
-                print(f"   🆕 创建新实例...")
+            # 创建新实例，最多重试3次
+            max_retries = 3
+            mode = "headless" if headless else "headed"
+            for attempt in range(max_retries):
+                print(f"   🆕 创建新实例（尝试 {attempt + 1}/{max_retries}）...")
                 response = self.session.post(
                     f"{self.base_url}/instances/launch",
-                    json={"name": profile_name, "headless": headless},
+                    json={"name": profile_name, "mode": mode},
                     timeout=15
                 )
                 
                 if response.status_code in [200, 201]:
                     self.instance_id = response.json()["id"]
-                    self._should_cleanup = True  # 标记为需要清理
+                    self.profile_name = profile_name
                     print(f"   ✅ 新实例: {self.instance_id}")
-                    time.sleep(5)
+                    print(f"   ⏳ 等待实例启动和加载 cookies...")
+                    time.sleep(6)  # 等待实例启动和加载 profile cookies
+                    break
                 elif response.status_code == 409:
-                    # 常见于同 profile 已存在实例；回查并复用运行中的实例
-                    print(f"   ⚠️  创建冲突(409)，尝试复用已有实例...")
-                    refresh = self.session.get(f"{self.base_url}/instances", timeout=10)
-                    if refresh.status_code == 200:
-                        refreshed_instances = refresh.json()
-                        reused_instance = None
-                        for inst in refreshed_instances:
-                            if inst.get("profileName") == profile_name and inst.get("status") == "running":
-                                reused_instance = inst
-                                break
-                        if reused_instance:
-                            self.instance_id = reused_instance["id"]
-                            self.profile_name = reused_instance.get("profileName")
-                            print(f"   ✅ 已复用实例: {self.instance_id}")
-                        else:
-                            print(f"   ❌ 409 后仍未找到可复用实例")
-                            return False
+                    if attempt < max_retries - 1:
+                        print(f"   ⚠️  仍有冲突，等待后重试...")
+                        time.sleep(5)
+                        continue
                     else:
-                        print(f"   ❌ 409 后刷新实例列表失败: {refresh.status_code}")
+                        print(f"   ❌ 创建失败: 409 冲突（已重试{max_retries}次）")
                         return False
                 else:
-                    print(f"   ❌ 创建实例失败: {response.status_code}")
+                    print(f"   ❌ 创建失败: {response.status_code}")
+                    if attempt < max_retries - 1:
+                        time.sleep(3)
+                        continue
                     return False
             
             # 获取标签页
@@ -114,120 +75,22 @@ class PinchTabClient:
                 timeout=15
             )
             
-            if response.status_code != 200:
-                print(f"   ⚠️  无法获取标签页，删除旧实例并用原 profile 重建...")
-                # 删除有问题的实例
-                try:
-                    self.session.delete(
-                        f"{self.base_url}/instances/{self.instance_id}",
-                        timeout=10
-                    )
-                    print(f"   🗑️  已删除旧实例")
-                    time.sleep(3)  # 等待删除完成
-                except Exception as e:
-                    print(f"   ⚠️  删除旧实例失败: {e}")
-                
-                # 用原 profile 重新创建（保留登录状态）
-                launch_resp = self.session.post(
-                    f"{self.base_url}/instances/launch",
-                    json={"name": profile_name, "headless": headless},
-                    timeout=15
-                )
-                
-                # 如果还是 409，再次尝试复用
-                if launch_resp.status_code == 409:
-                    print(f"   ⚠️  仍然冲突(409)，等待后再次尝试复用...")
-                    time.sleep(2)
-                    refresh = self.session.get(f"{self.base_url}/instances", timeout=10)
-                    if refresh.status_code == 200:
-                        for inst in refresh.json():
-                            if inst.get("profileName") == profile_name and inst.get("status") == "running":
-                                self.instance_id = inst["id"]
-                                self.profile_name = profile_name
-                                print(f"   ✅ 复用实例: {self.instance_id}")
-                                # 重新获取标签页
-                                response = self.session.get(
-                                    f"{self.base_url}/instances/{self.instance_id}/tabs",
-                                    timeout=15
-                                )
-                                if response.status_code != 200:
-                                    print(f"   ❌ 复用实例仍无法获取标签页")
-                                    return False
-                                break
-                        else:
-                            print(f"   ❌ 未找到可复用实例")
-                            return False
-                    else:
-                        print(f"   ❌ 刷新实例列表失败")
-                        return False
-                elif launch_resp.status_code in [200, 201]:
-                    self.instance_id = launch_resp.json()["id"]
-                    self.profile_name = profile_name
-                    self._should_cleanup = True  # 标记为需要清理
-                    print(f"   ✅ 重建实例: {self.instance_id} (profile: {profile_name})")
-                    time.sleep(5)
-                    response = self.session.get(
-                        f"{self.base_url}/instances/{self.instance_id}/tabs",
-                        timeout=15
-                    )
-                    if response.status_code != 200:
-                        print(f"   ❌ 重建实例仍无法获取标签页")
-                        return False
+            if response.status_code == 200:
+                tabs = response.json()
+                if tabs and len(tabs) > 0:
+                    self.tab_id = tabs[0]["id"]
+                    print(f"   ✅ 标签页: {self.tab_id}")
+                    return True
                 else:
-                    print(f"   ❌ 重建实例失败: {launch_resp.status_code}")
+                    print(f"   ❌ 没有标签页")
                     return False
-            
-            tabs = response.json()
-            
-            if tabs and len(tabs) > 0:
-                self.tab_id = tabs[0]["id"]
-                if not self.profile_name:
-                    self.profile_name = profile_name
-                print(f"   ✅ 标签页: {self.tab_id}")
             else:
-                print(f"   ❌ 没有标签页")
+                print(f"   ❌ 获取标签页失败: {response.status_code}")
                 return False
-            
-            # 加载 cookies（如果存在）
-            self._load_cookies_if_exists(profile_name)
-            
-            return True
             
         except Exception as e:
             print(f"   ❌ 连接失败: {e}")
             return False
-    
-    def _load_cookies_if_exists(self, profile_name: str):
-        """加载保存的 cookies（如果存在）"""
-        from pathlib import Path
-        import json
-        
-        cookies_file = Path(f"data/sessions/{profile_name}_cookies.json")
-        if not cookies_file.exists():
-            # 尝试旧的命名方式
-            cookies_file = Path("data/sessions/douyin_cookies.json")
-        
-        if cookies_file.exists():
-            try:
-                print(f"   🍪 加载 cookies: {cookies_file.name}")
-                with open(cookies_file, 'r', encoding='utf-8') as f:
-                    cookies = json.load(f)
-                
-                # 设置 cookies
-                response = self.session.post(
-                    f"{self.base_url}/tabs/{self.tab_id}/cookies",
-                    json=cookies,
-                    timeout=10
-                )
-                
-                if response.status_code == 200:
-                    print(f"   ✅ Cookies 已加载（{len(cookies)} 个）")
-                else:
-                    print(f"   ⚠️  Cookies 加载失败: HTTP {response.status_code}")
-            except Exception as e:
-                print(f"   ⚠️  Cookies 加载异常: {e}")
-        else:
-            print(f"   ℹ️  未找到 cookies 文件，将使用未登录状态")
     
     def navigate(self, url: str, wait_seconds: int = 3) -> bool:
         """导航到指定 URL"""
@@ -618,46 +481,92 @@ class PinchTabClient:
         except Exception as e:
             return {"success": False, "error": str(e)}
 
-    def cleanup(self):
-        """清理实例（任务完成后调用）"""
-        if not self.instance_id:
-            return
-        
-        if not self._should_cleanup:
-            print(f"   ℹ️  复用的实例，不清理")
-            return
-        
+
+    def create_tab(self, url: str = "about:blank") -> Optional[str]:
+        """
+        创建新标签页（通过 JavaScript 打开新窗口）
+
+        Returns:
+            新标签页的 ID，如果失败返回 None
+        """
         try:
-            print(f"\n🧹 清理实例: {self.instance_id}")
-            response = self.session.delete(
-                f"{self.base_url}/instances/{self.instance_id}",
+            # 记录创建前的 Tab IDs
+            tabs_before = self.get_all_tabs()
+            tab_ids_before = {tab["id"] for tab in tabs_before}
+            
+            js_script = f'window.open("{url}", "_blank");'
+
+            response = self.session.post(
+                f"{self.base_url}/tabs/{self.tab_id}/evaluate",
+                json={"expression": js_script},
+                timeout=5
+            )
+
+            if response.status_code == 200:
+                time.sleep(2)
+
+                # 获取创建后的所有 Tab
+                tabs_after = self.get_all_tabs()
+                
+                # 找出新创建的 Tab
+                for tab in tabs_after:
+                    if tab["id"] not in tab_ids_before:
+                        return tab["id"]
+
+            return None
+
+        except Exception as e:
+            print(f"   ⚠️  创建标签页失败: {e}")
+            return None
+
+    def get_all_tabs(self) -> List[Dict[str, Any]]:
+        """获取实例的所有标签页"""
+        try:
+            response = self.session.get(
+                f"{self.base_url}/instances/{self.instance_id}/tabs",
                 timeout=10
             )
-            
-            if response.status_code in [200, 204]:
-                print(f"   ✅ 实例已删除")
-            else:
-                # 如果删除失败，尝试停止
-                print(f"   ⚠️  删除失败，尝试停止...")
-                stop_response = self.session.post(
-                    f"{self.base_url}/instances/{self.instance_id}/stop",
-                    timeout=10
-                )
-                if stop_response.status_code == 200:
-                    print(f"   ✅ 实例已停止")
-                else:
-                    print(f"   ⚠️  停止失败: HTTP {stop_response.status_code}")
+
+            if response.status_code == 200:
+                return response.json()
+            return []
+
         except Exception as e:
-            print(f"   ⚠️  清理失败: {e}")
-        finally:
-            self.instance_id = None
-            self.tab_id = None
-            self._should_cleanup = False
-    
-    def __enter__(self):
-        """支持 with 语句"""
-        return self
-    
-    def __exit__(self, exc_type, exc_val, exc_tb):
-        """退出时自动清理"""
-        self.cleanup()
+            print(f"   ⚠️  获取标签页失败: {e}")
+            return []
+
+
+    def cleanup(self) -> bool:
+        """清理并停止实例"""
+        if not self.instance_id:
+            return True
+
+        try:
+            print(f"\n🧹 清理实例: {self.instance_id}")
+            response = self.session.post(
+                f"{self.base_url}/instances/{self.instance_id}/stop",
+                timeout=10
+            )
+
+            if response.status_code in [200, 204]:
+                print(f"   ✅ 实例已停止")
+                self.instance_id = None
+                self.tab_id = None
+                return True
+            else:
+                print(f"   ⚠️  停止失败: HTTP {response.status_code}")
+                return False
+
+        except Exception as e:
+            print(f"   ❌ 清理失败: {e}")
+            return False
+
+    def __del__(self):
+        """析构函数：自动清理实例"""
+        if hasattr(self, 'instance_id') and self.instance_id:
+            try:
+                self.cleanup()
+            except:
+                pass
+
+

@@ -2,252 +2,214 @@
 
 > 用 AI 重新定义社交媒体运营效率
 
-一个**AI 驱动的智能自动化平台**，让社交媒体运营触手可及。通过自然语言命令即可完成复杂操作，大幅提升运营效率，释放你的创造力。
-
-## ✨ 核心价值
-
-### 🤖 AI 智能驱动
-- **自然语言交互**：用描述性语言告诉 AI 你想做什么，它自动帮你完成
-- **智能页面理解**：AI 自动识别页面元素，精准定位目标
-- **自适应操作**：根据页面变化动态调整策略，无需人工干预
-
-### ⚡ 极致效率
-- **一键操作**：复杂流程简化为单条命令
-- **批量处理**：支持多账号、多视频、多任务并发
-- **自动化闭环**：从登录到执行全程自动，无需人工介入
-
-### 🎯 多场景覆盖
-- **直播间互动**：自动搜索、进入直播间并发送消息
-- **内容分发**：智能上传视频，自动填写标题描述
-- **账号管理**：查看主页信息、编辑资料、分析粉丝数据
-- **数据洞察**：获取关注列表、作品分析、粉丝详情
-
-## 🎬 应用场景
-
-### 📱 个人创作者
-```bash
-# 3 秒上传今日视频
-python3 cli.py upload videos/daily_vlog.mp4 "我的日常分享"
-
-# 自动与粉丝互动
-python3 cli.py chat 粉丝直播间 "感谢大家的支持！"
-```
-
-### 🏢 团队运营
-```bash
-# 批量管理多账号内容分发
-for account in 张三 李四 王五; do
-  python3 cli.py upload videos/content.mp4 "品牌宣传" --account $account
-done
-
-# 实时监控关注列表的直播状态
-python3 cli.py account following --account 品牌主账号
-```
-
-### 🔬 数据分析师
-```bash
-# 分析作品数据表现
-python3 cli.py account works --account 运营账号
-
-# 获取粉丝画像
-python3 cli.py account followers --account 主账号
-```
-
-## 🛠️ 技术亮点
-
-### AI + 浏览器自动化
-- **DeepSeek AI** 提供智能决策能力
-- **PinchTab** 提供浏览器控制能力
-- 两者结合，实现真正意义上的"人机协同"
-
-### 工程化架构
-```
-CLI Layer     ← 用户友好的命令行接口
-    ↓
-Service Layer ← 业务逻辑封装
-    ↓
-Core Layer    ← 核心能力抽象
-```
-
-### 多账号管理系统
-- Profile 隔离，互不干扰
-- 扫码登录，一次配置永久使用
-- 支持账号切换和并发操作
-
-## 🎯 快速体验
-
-### 第一步：注册账号
-```bash
-# 扫码登录，一键配置
-python3 cli.py register
-```
-
-### 第二步：开始使用
-```bash
-# 直播间互动
-python3 cli.py chat 主播名字
-
-# 上传视频
-python3 cli.py upload video.mp4
-
-# 查看账号数据
-python3 cli.py account following
-```
-
-就这么简单！🎉
-
-<details>
-<summary><b>📖 详细部署指南（点击展开）</b></summary>
-
-### 系统要求
-- Python 3.8+
-- PinchTab 服务运行在 `http://localhost:9867`
-
-### 安装步骤
-
-1. **安装依赖**
-```bash
-pip3 install -r requirements.txt
-```
-
-2. **配置 AI（可选，但推荐）**
-创建 `.env` 文件：
-```bash
-DEEPSEEK_API_KEY=your_api_key_here
-```
-
-3. **安装 PinchTab**
-- 下载 PinchTab：[官方下载页面](https://pinchtab.com/)
-- 启动服务后确保运行在 `http://localhost:9867`
-
-</details>
-
-## 💡 使用示例
-
-### 🎯 直播间互动
-```bash
-# 进入指定主播直播间并发送消息
-python3 cli.py chat 喜宝 "你好主播！"
-
-# 使用特定账号
-python3 cli.py chat 粉丝直播间 "感谢支持" --account 运营账号A
-```
-
-### 📹 内容分发
-```bash
-# 上传单个视频
-python3 cli.py upload videos/product_demo.mp4 "产品演示视频"
-
-# 批量上传，自动添加序号
-python3 cli.py batch-upload videos/daily/ "每日分享-"
-
-# 多账号分发
-python3 cli.py upload video.mp4 "品牌宣传" --account 账号A
-python3 cli.py upload video.mp4 "品牌宣传" --account 账号B
-```
-
-### 📊 数据分析
-```bash
-# 查看关注列表及直播状态
-python3 cli.py account following
-
-# 获取粉丝详细信息
-python3 cli.py account followers
-
-# 分析作品数据
-python3 cli.py account works
-```
-
-### 👤 账号管理
-```bash
-# AI 驱动的智能操作
-python3 cli.py account "查看我的主页信息"
-python3 cli.py account "编辑个人简介为：AI自动化专家"
-
-# 多账号管理
-python3 cli.py profiles                    # 查看所有账号
-python3 cli.py delete-profile 旧账号        # 删除账号
-```
-
-## 🏗️ 项目架构
-
-```
-┌─────────────────────────────────────┐
-│         用户命令行 (CLI)             │
-│     python cli.py <command>         │
-└─────────────┬───────────────────────┘
-              │
-┌─────────────▼───────────────────────┐
-│       业务服务层 (Services)          │
-│  • LiveService  - 直播互动          │
-│  • UploadService - 内容分发          │
-│  • AccountService - 账号管理        │
-│  • ProfileService - 身份管理         │
-└─────────────┬───────────────────────┘
-              │
-┌─────────────▼───────────────────────┐
-│        核心能力层 (Core)             │
-│  • PinchTabClient - 浏览器控制      │
-│  • DouyinClient - 业务抽象          │
-└─────────────┬───────────────────────┘
-              │
-┌─────────────▼───────────────────────┐
-│      AI 智能决策 (DeepSeek)         │
-│     智能页面理解 + 自动化操作        │
-└─────────────────────────────────────┘
-```
-
-## 🔧 技术栈
-
-| 技术 | 用途 |
-|------|------|
-| **Python 3.8+** | 开发语言 |
-| **PinchTab** | 浏览器自动化引擎 |
-| **DeepSeek AI** | 智能决策引擎 |
-| **requests** | HTTP 通信 |
-
-## 📈 功能进展
-
-### ✅ 已实现
-- 🎯 直播间智能搜索与互动
-- 📹 视频自动上传与批量分发
-- 👤 多账号 Profile 管理
-- 📊 账号数据分析（关注/粉丝/作品）
-- 🤖 AI 驱动的智能操作
-- 🏗️ 模块化工程架构
-
-### 🚀 规划中
-- 💬 AI 智能评论与回复
-- 📈 数据可视化仪表盘
-- 🌐 Web 管理界面
-- ⏰ 定时任务调度系统
-- 🔍 跨平台支持（小红书、快手等）
-
-## 🌟 核心优势
-
-### 1. 真正的智能化
-不是简单的脚本自动化，而是**理解页面语义**的 AI 驱动。即使页面布局变化，系统也能自动适应。
-
-### 2. 零学习成本
-用**自然语言**描述任务，无需编写代码或学习复杂配置。
-
-### 3. 生产级质量
-- 完善的错误处理
-- 全程截图记录
-- 自动资源清理
-- 模块化可扩展
-
-### 4. 开放可扩展
-清晰的架构设计，轻松添加新功能、新平台支持。
-
-## 🤝 贡献
-
-欢迎提交 Issue 和 Pull Request！
-
-## 📄 License
-
-MIT License
+一个 **AI 驱动的智能自动化平台**，让抖音运营触手可及。通过命令行即可完成复杂操作，大幅提升运营效率。
 
 ---
 
-**用 AI 赋能内容创作，让自动化更简单** 🚀
+## ✨ 核心价值
+
+### 🤖 三层分工架构
+
+```
+AI（DeepSeek）  →  指挥层：决策下一步做什么
+PinchTab        →  执行层：控制浏览器导航、点击、输入
+JS DOM          →  整理层：精确读取页面结构，输出干净数据
+```
+
+这套架构的关键洞察：**不依赖 API，直接读 DOM**。页面渲染什么，我们就读什么，稳定且不受接口限制。
+
+### ⚡ 已实现功能
+
+| 功能 | 命令 | 说明 |
+|------|------|------|
+| 账号注册 | `register` | 扫码登录，自动保存 Profile |
+| 账号信息 | `account info` | 昵称、抖音号、粉丝/关注/获赞/作品数 |
+| 关注列表 | `account following` | 支持滚动加载，可选详情+评论 |
+| 粉丝列表 | `account followers` | 支持滚动加载，可选详情+评论 |
+| 作品数据 | `account works` | 视频+图文，可选带评论 |
+| 直播互动 | `chat` | 登录态进入直播间，发送消息 |
+| 视频上传 | `upload` | 单个/批量上传 |
+
+---
+
+## 🚦 快速开始
+
+### 1. 环境准备
+
+```bash
+# 安装依赖
+pip install -r requirements.txt
+
+# 启动 PinchTab（浏览器控制服务，需保持后台运行）
+# 默认监听 http://localhost:9867
+```
+
+### 2. 注册账号
+
+```bash
+python3 cli.py register
+```
+
+扫码登录后，Profile 自动保存。查看已有账号：
+
+```bash
+python3 cli.py profiles
+```
+
+### 3. 所有命令都需要 `--account`
+
+```bash
+# ✅ 正确
+python3 cli.py account info --account cyberstroll跨境电商
+
+# ❌ 错误（不指定账号会报错）
+python3 cli.py account info
+```
+
+---
+
+## 📖 命令详解
+
+### 账号管理
+
+```bash
+# 基本信息：昵称、抖音号、粉丝数、关注数、获赞数、作品数
+python3 cli.py account info --account cyberstroll跨境电商
+
+# 关注列表（默认20个）
+python3 cli.py account following --account cyberstroll跨境电商
+python3 cli.py account following 50 --account cyberstroll跨境电商
+
+# 关注列表 + 进入每个人主页看详情
+python3 cli.py account following-detail --account cyberstroll跨境电商
+
+# 关注列表 + 详情 + 最新评论
+python3 cli.py account following-comments --account cyberstroll跨境电商
+
+# 粉丝列表
+python3 cli.py account followers --account cyberstroll跨境电商
+
+# 粉丝列表 + 详情
+python3 cli.py account followers-detail --account cyberstroll跨境电商
+
+# 粉丝列表 + 详情 + 评论
+python3 cli.py account followers-comments --account cyberstroll跨境电商
+
+# 作品列表（视频+图文）
+python3 cli.py account works --account cyberstroll跨境电商
+
+# 作品 + 每个作品的评论
+python3 cli.py account works-comments --account cyberstroll跨境电商
+
+# AI 驱动（自然语言描述任务）
+python3 cli.py account '编辑个人简介为：AI自动化专家' --account cyberstroll跨境电商
+```
+
+### 直播间互动
+
+```bash
+# 进入直播间并发送默认消息
+python3 cli.py chat 陈北北 --account cyberstroll跨境电商
+
+# 指定消息内容
+python3 cli.py chat 陈北北 '主播好！' --account cyberstroll跨境电商
+```
+
+> **关键经验**：直接 `navigate('https://live.douyin.com/xxx')` 会以隐身用户身份进入，无法发消息。
+> 必须走点击流程（关注列表头像 或 搜索结果卡片），才能以登录用户身份进入直播间。
+
+进入直播间有两条路：
+
+**方式1：关注列表**
+- 导航到 `www.douyin.com/follow`
+- 找 `data-e2e="follow-slide-avatar"` 中 href 含 `live.douyin.com` 的头像
+- 点击头像进入（主播开播时头像上有直播标识）
+
+**方式2：搜索**
+- 导航到 `www.douyin.com/search/{keyword}?type=live`
+- 找 `a[href*="live.douyin.com"]` 的直播卡片链接
+- 点击进入
+
+输入框选择器：`.zone-container[contenteditable="true"]`，发送用 Enter 键或点击发送按钮。
+
+### 视频上传
+
+```bash
+# 上传单个视频
+python3 cli.py upload videos/test.mp4 --account cyberstroll跨境电商
+
+# 指定标题
+python3 cli.py upload videos/test.mp4 '我的视频标题' --account cyberstroll跨境电商
+
+# 批量上传目录下所有视频
+python3 cli.py batch-upload videos/ --account cyberstroll跨境电商
+
+# 批量上传并加标题前缀
+python3 cli.py batch-upload videos/ '每日分享-' --account cyberstroll跨境电商
+```
+
+### Profile 管理
+
+```bash
+# 注册新账号（扫码登录）
+python3 cli.py register
+
+# 列出所有 Profile
+python3 cli.py profiles
+
+# 删除 Profile
+python3 cli.py delete-profile 张三
+```
+
+---
+
+## 🏗️ 项目结构
+
+```
+ai-automation-platform/
+├── cli.py                    # 命令行入口
+├── config.py                 # 配置管理
+├── src/
+│   ├── core/
+│   │   ├── pinchtab_client.py    # PinchTab 浏览器控制客户端
+│   │   └── douyin_client.py      # 抖音基础操作封装
+│   └── services/
+│       ├── live_service.py       # 直播间互动（进入+发消息）
+│       ├── account_service.py    # 账号管理（信息/关注/粉丝/作品）
+│       ├── upload_service.py     # 视频上传
+│       └── profile_service.py    # Profile 注册/管理
+├── data/
+│   ├── conversations/        # 对话记录
+│   ├── screenshots/          # 操作截图
+│   └── sessions/             # 会话数据
+└── docs/                     # 详细文档
+```
+
+---
+
+## 🔧 技术栈
+
+- **Python 3** — 主语言
+- **PinchTab** — 浏览器自动化控制（替代 Selenium/Playwright）
+- **JS DOM** — 页面数据提取（直接在浏览器上下文执行）
+- **DeepSeek** — AI 指挥层（自然语言 → 操作序列）
+
+---
+
+## 📝 可用 Profiles
+
+```
+cyberstroll跨境电商   # 主账号
+default
+douyin_uploader
+```
+
+---
+
+## 📚 文档
+
+- [账号管理功能说明](docs/账号管理功能说明.md)
+- [抖音账号管理实践](docs/抖音账号管理实践.md)
+- [进入直播间方法说明](docs/进入直播间方法说明.md)
+- [架构设计](docs/ARCHITECTURE.md)
+- [使用指南](docs/USAGE.md)

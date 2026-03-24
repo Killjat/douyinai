@@ -1,0 +1,14 @@
+{
+  "following": {
+    "success": false,
+    "error": "Invalid format specifier ' \"navigate_home\" 或 \"extract_from_text\"' for object of type 'str'"
+  },
+  "followers": {
+    "success": false,
+    "error": "Invalid format specifier ' \"navigate_home\" 或 \"extract_from_text\"' for object of type 'str'"
+  },
+  "works": {
+    "success": false,
+    "error": "Invalid format specifier ' \"navigate_home\" 或 \"extract_from_text\"' for object of type 'str'"
+  }
+}

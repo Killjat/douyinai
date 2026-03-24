@@ -50,15 +50,27 @@ def main():
     
     command = sys.argv[1]
 
-    # 解析 --account 参数
-    account_name = "douyin_cyberstroll跨境电商"  # 默认账号
-    if "--account" in sys.argv:
-        account_index = sys.argv.index("--account")
-        if account_index + 1 < len(sys.argv):
-            account_name = sys.argv[account_index + 1]  # 不强制添加 douyin_ 前缀
-            # 移除 --account 参数
-            sys.argv.pop(account_index + 1)
-            sys.argv.pop(account_index)
+    # 解析 --account 参数（必须指定）
+    if "--account" not in sys.argv:
+        print("❌ 请用 --account 指定 profile 名称")
+        print("示例: python cli.py account info --account cyberstroll跨境电商")
+        print("\n可用 profiles:")
+        try:
+            import requests
+            profiles = requests.get("http://localhost:9867/profiles", timeout=5).json()
+            for p in profiles:
+                print(f"  {p['name']}")
+        except:
+            print("  (无法获取，请确认 PinchTab 已启动)")
+        return
+
+    account_index = sys.argv.index("--account")
+    if account_index + 1 >= len(sys.argv):
+        print("❌ --account 参数需要指定 profile 名称")
+        return
+    account_name = sys.argv[account_index + 1]
+    sys.argv.pop(account_index + 1)
+    sys.argv.pop(account_index)
     
     if command == "register":
         print("\n" + "="*60)
@@ -211,48 +223,51 @@ def main():
     elif command == "account":
         # 检查是否指定了具体功能
         if len(sys.argv) < 3:
-            print("❌ 请指定任务或功能")
+            print("❌ 请指定子命令")
             print("示例:")
-            print("  python cli.py account '查看我的主页信息'")
-            print("  python cli.py account '编辑个人简介为：AI自动化专家'")
-            print("  python cli.py account '查看我的关注列表'")
-            print("  python cli.py account '修改昵称为：新昵称'")
-            print("\n新功能:")
-            print("  python cli.py account following           # 获取关注列表及直播状态")
-            print("  python cli.py account followers             # 获取粉丝详细信息")
-            print("  python cli.py account works                 # 获取作品数据分析")
+            print("  python cli.py account info              # 昵称、简介、抖音号")
+            print("  python cli.py account followers [N]     # 粉丝列表")
+            print("  python cli.py account following [N]     # 关注列表")
+            print("  python cli.py account works [N]         # 作品数据")
+            print("  python cli.py account '任意任务描述'     # AI 驱动")
             return
 
         subcommand = sys.argv[2]
 
-        # 创建服务
         service = AccountService()
 
-        # 连接
         if not service.connect(profile_name=account_name, headless=False):
             print("❌ 连接失败")
             return
 
-        # 执行具体功能
-        if subcommand == "following":
-            # 获取关注列表及直播状态
-            result = service.get_following_with_live_status(max_count=20)
-            sys.exit(0 if result.get("success") else 1)
-
+        if subcommand == "info":
+            service.get_profile_info()
         elif subcommand == "followers":
-            # 获取粉丝详细信息
-            result = service.get_followers_detailed(max_count=20)
-            sys.exit(0 if result.get("success") else 1)
-
+            n = int(sys.argv[3]) if len(sys.argv) > 3 else 20
+            service.get_followers(max_count=n)
+        elif subcommand == "following":
+            n = int(sys.argv[3]) if len(sys.argv) > 3 else 20
+            service.get_following(max_count=n)
+        elif subcommand == "following-detail":
+            n = int(sys.argv[3]) if len(sys.argv) > 3 else 20
+            service.get_following_with_detail(max_count=n)
+        elif subcommand == "following-comments":
+            n = int(sys.argv[3]) if len(sys.argv) > 3 else 20
+            service.get_following_with_detail(max_count=n, with_comments=True)
+        elif subcommand == "followers-detail":
+            n = int(sys.argv[3]) if len(sys.argv) > 3 else 20
+            service.get_followers_with_detail(max_count=n)
+        elif subcommand == "followers-comments":
+            n = int(sys.argv[3]) if len(sys.argv) > 3 else 20
+            service.get_followers_with_detail(max_count=n, with_comments=True)
         elif subcommand == "works":
-            # 获取作品数据分析
-            result = service.get_works_analytics(max_count=20)
-            sys.exit(0 if result.get("success") else 1)
-
+            n = int(sys.argv[3]) if len(sys.argv) > 3 else 20
+            service.get_works(max_count=n)
+        elif subcommand == "works-comments":
+            n = int(sys.argv[3]) if len(sys.argv) > 3 else 20
+            service.get_works_with_comments(max_works=n)
         else:
-            # 旧的 AI 驱动模式
-            task = subcommand
-            success = service.manage_account(task)
+            success = service.manage_account(subcommand)
             sys.exit(0 if success else 1)
     
     else:

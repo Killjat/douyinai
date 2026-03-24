@@ -22,23 +22,23 @@ class PinchTabClient:
         print(f"\n🔗 使用 Profile: {profile_name} (模式: {'有头' if not headless else '无头'})")
         
         try:
-            # 先检查是否有旧实例，如果有就停止
+            # 先停止旧实例（确保每个任务使用全新实例）
             print(f"   🔍 检查旧实例...")
             instances_response = self.session.get(f"{self.base_url}/instances", timeout=10)
             if instances_response.status_code == 200:
                 instances = instances_response.json()
                 for inst in instances:
-                    if inst.get("profileName") == profile_name and inst.get("status") != "stopped":
+                    if inst.get("profileName") == profile_name and inst.get("status") == "running":
                         old_id = inst["id"]
                         print(f"   🗑️  停止旧实例: {old_id}")
                         self.session.post(f"{self.base_url}/instances/{old_id}/stop", timeout=10)
                         print(f"   ⏳ 等待清理完成...")
-                        time.sleep(10)  # 增加等待时间确保清理完成
+                        time.sleep(10)  # 等待清理完成
                         break
             
             # 创建新实例，最多重试3次
-            max_retries = 3
             mode = "headless" if headless else "headed"
+            max_retries = 3
             for attempt in range(max_retries):
                 print(f"   🆕 创建新实例（尝试 {attempt + 1}/{max_retries}）...")
                 response = self.session.post(
@@ -69,24 +69,22 @@ class PinchTabClient:
                         continue
                     return False
             
-            # 获取标签页
-            response = self.session.get(
-                f"{self.base_url}/instances/{self.instance_id}/tabs",
-                timeout=15
-            )
-            
-            if response.status_code == 200:
-                tabs = response.json()
-                if tabs and len(tabs) > 0:
-                    self.tab_id = tabs[0]["id"]
-                    print(f"   ✅ 标签页: {self.tab_id}")
-                    return True
-                else:
-                    print(f"   ❌ 没有标签页")
-                    return False
-            else:
-                print(f"   ❌ 获取标签页失败: {response.status_code}")
-                return False
+            # 轮询等待实例 ready（最多30秒）
+            print(f"   ⏳ 等待实例就绪...")
+            for _ in range(30):
+                time.sleep(1)
+                r = self.session.get(
+                    f"{self.base_url}/instances/{self.instance_id}/tabs",
+                    timeout=5
+                )
+                if r.status_code == 200:
+                    tabs = r.json()
+                    if tabs:
+                        self.tab_id = tabs[0]["id"]
+                        print(f"   ✅ 标签页: {self.tab_id}")
+                        return True
+            print(f"   ❌ 实例启动超时")
+            return False
             
         except Exception as e:
             print(f"   ❌ 连接失败: {e}")
@@ -100,15 +98,102 @@ class PinchTabClient:
                 json={"url": url},
                 timeout=15
             )
-            
+
             if response.status_code == 200:
                 time.sleep(wait_seconds)
                 return True
             return False
-            
+
         except Exception as e:
             print(f"   ⚠️  导航失败: {e}")
             return False
+
+    def navigate_and_wait(self, url: str, wait_for: str = "url_change", timeout: int = 10) -> Dict[str, Any]:
+        """
+        导航并智能等待
+
+        wait_for: 'url_change' | 'element_load' | 'ready'
+        """
+        print(f"\n🚀 导航到: {url}")
+        print(f"   等待条件: {wait_for}")
+
+        # 先导航
+        response = self.session.post(
+            f"{self.base_url}/tabs/{self.tab_id}/navigate",
+            json={"url": url},
+            timeout=15
+        )
+
+        if response.status_code != 200:
+            return {'success': False, 'error': 'navigate_failed'}
+
+        # 智能等待
+        if wait_for == 'url_change':
+            return self._wait_for_url_contains(url, timeout)
+        elif wait_for == 'ready':
+            return self._wait_for_page_ready(timeout)
+        else:
+            # 默认等待
+            time.sleep(3)
+            return {'success': True}
+
+    def _wait_for_url_contains(self, target_url: str, timeout: int) -> Dict[str, Any]:
+        """等待URL包含目标字符串"""
+        print(f"   监测URL变化... (目标: {target_url})")
+        start_time = time.time()
+
+        while time.time() - start_time < timeout:
+            current_url = self._get_url_fast()
+            if current_url:  # 只在URL不为空时打印
+                print(f"   当前URL: {current_url}")
+
+            if target_url in current_url:
+                print(f"   ✅ URL已变化: {current_url}")
+                return {'success': True, 'url': current_url}
+
+            time.sleep(0.2)  # 每0.2秒检查一次
+
+        print(f"   ❌ 超时: {timeout}秒内URL未变化")
+        current_url = self._get_url_fast()
+        print(f"   最终URL: {current_url}")
+        return {'success': False, 'error': 'timeout', 'url': current_url}
+
+    def _wait_for_page_ready(self, timeout: int) -> Dict[str, Any]:
+        """等待页面就绪"""
+        print(f"   等待页面就绪...")
+        start_time = time.time()
+
+        while time.time() - start_time < timeout:
+            # 检查页面是否有内容
+            try:
+                js_check = """
+                (function() {
+                    return {
+                        hasBody: !!document.body,
+                        bodyText: document.body ? document.body.textContent.length : 0,
+                        readyState: document.readyState
+                    };
+                })();
+                """
+
+                response = self.session.post(
+                    f"{self.base_url}/tabs/{self.tab_id}/evaluate",
+                    json={"expression": js_check},
+                    timeout=3
+                )
+
+                if response.status_code == 200:
+                    result = response.json().get('result', {}).get('value', {})
+                    if result.get('bodyText', 0) > 100:
+                        print(f"   ✅ 页面已就绪")
+                        return {'success': True}
+            except:
+                pass
+
+            time.sleep(0.5)
+
+        print(f"   ⚠️  等待超时,继续执行")
+        return {'success': True}  # 超时也返回成功,不阻塞流程
     
     def get_page_text(self) -> Dict[str, Any]:
         """获取页面文本内容"""
@@ -126,6 +211,111 @@ class PinchTabClient:
             print(f"   ⚠️  获取页面文本失败: {e}")
             return {}
     
+    def get_page_info(self, needs: dict) -> dict:
+        """
+        按需获取页面信息
+
+        needs: {'url': True, 'buttons': True, 'text': True}
+        返回: 只包含需要的信息
+        """
+        result = {}
+
+        if needs.get('url'):
+            result['url'] = self._get_url_fast()
+
+        if needs.get('title'):
+            result['title'] = self._get_title_fast()
+
+        if needs.get('text'):
+            result['text'] = self._get_text_summary()
+
+        if needs.get('buttons'):
+            result['buttons'] = self._get_buttons_only()
+
+        if needs.get('all'):  # 完整状态(兼容旧代码)
+            result.update(self._get_full_state())
+
+        return result
+
+    def _get_url_fast(self) -> str:
+        """快速获取URL"""
+        try:
+            response = self.session.post(
+                f"{self.base_url}/tabs/{self.tab_id}/evaluate",
+                json={"expression": "window.location.href"},
+                timeout=3
+            )
+            if response.status_code == 200:
+                return response.json().get('result', {}).get('value', '')
+        except:
+            pass
+        return ''
+
+    def _get_title_fast(self) -> str:
+        """快速获取标题"""
+        try:
+            response = self.session.post(
+                f"{self.base_url}/tabs/{self.tab_id}/evaluate",
+                json={"expression": "document.title"},
+                timeout=3
+            )
+            if response.status_code == 200:
+                return response.json().get('result', {}).get('value', '')
+        except:
+            pass
+        return ''
+
+    def _get_text_summary(self) -> str:
+        """获取文本摘要"""
+        try:
+            response = self.session.post(
+                f"{self.base_url}/tabs/{self.tab_id}/evaluate",
+                json={"expression": "document.body.textContent.substring(0, 500)"},
+                timeout=3
+            )
+            if response.status_code == 200:
+                return response.json().get('result', {}).get('value', '')
+        except:
+            pass
+        return ''
+
+    def _get_buttons_only(self) -> list:
+        """只获取按钮元素"""
+        snapshot = self.get_snapshot()
+        return [
+            {
+                'ref': node.get('ref'),
+                'name': node.get('name'),
+                'role': node.get('role')
+            }
+            for node in snapshot.get('nodes', [])
+            if node.get('role') in ['button', 'link']
+        ]
+
+    def _get_full_state(self) -> dict:
+        """获取完整状态(旧方法,兼容性保留)"""
+        try:
+            response = self.session.get(
+                f"{self.base_url}/tabs/{self.tab_id}",
+                timeout=10
+            )
+            if response.status_code == 200:
+                data = response.json()
+                return {
+                    'url': data.get('url', ''),
+                    'title': data.get('title', ''),
+                    'text': data.get('text', '')
+                }
+        except:
+            pass
+
+        # 备用方法
+        return {
+            'url': self._get_url_fast(),
+            'title': self._get_title_fast(),
+            'text': self._get_text_summary()
+        }
+
     def get_snapshot(self) -> Dict[str, Any]:
         """获取页面快照（元素树）"""
         try:
@@ -133,15 +323,15 @@ class PinchTabClient:
                 f"{self.base_url}/tabs/{self.tab_id}/snapshot",
                 timeout=10
             )
-            
+
             if response.status_code == 200:
                 return response.json()
             return {}
-            
+
         except Exception as e:
             print(f"   ⚠️  获取页面快照失败: {e}")
             return {}
-    
+
     def click(self, ref: str) -> bool:
         """点击元素"""
         try:

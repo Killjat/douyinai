@@ -15,7 +15,7 @@ class Config:
     
     # PinchTab 配置
     PINCHTAB_URL = os.getenv("PINCHTAB_URL", "http://localhost:9867")
-    PINCHTAB_PROFILE = os.getenv("PINCHTAB_PROFILE", "douyin_uploader")
+    PINCHTAB_PROFILE = os.getenv("PINCHTAB_PROFILE", "")  # 留空，由 CLI 参数指定
     PINCHTAB_HEADLESS = os.getenv("PINCHTAB_HEADLESS", "false").lower() == "true"
     
     # DeepSeek 配置
